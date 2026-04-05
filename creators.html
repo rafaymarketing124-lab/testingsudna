@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOL Directory — Rising Digitally</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.dir-hero{padding:130px 5vw 5rem;text-align:center;background:var(--cream-2);border-bottom:1px solid var(--border)}
+.dir-h1{font-family:var(--fd);font-size:clamp(36px,6vw,64px);font-weight:700;color:var(--char);letter-spacing:-.025em;margin-bottom:.75rem;line-height:1.06}
+.dir-h1 em{font-style:italic;color:var(--terra)}
+.dir-sub{font-size:16px;color:var(--text-2);max-width:480px;margin:0 auto 2rem;line-height:1.65}
+.dir-filters{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.filter-pill{background:#fff;border:1.5px solid var(--border-2);color:var(--text-2);font-size:13px;font-weight:600;padding:8px 18px;border-radius:100px;cursor:pointer;transition:all var(--t)}
+.filter-pill:hover,.filter-pill.active{border-color:var(--terra);color:var(--terra);background:var(--terra-bg)}
+
+.dir-body{max-width:1100px;margin:0 auto;padding:3rem 5vw 5rem}
+.dir-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.dir-count{font-size:14px;color:var(--text-3)}
+.dir-count strong{color:var(--char)}
+
+.dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+
+.dc{background:#fff;border:1px solid var(--border-2);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform var(--t),box-shadow var(--t);position:relative}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--terra),var(--gold));opacity:0;transition:opacity var(--t)}
+.dc:hover{transform:translateY(-5px);box-shadow:var(--sh3)}
+.dc:hover::before{opacity:1}
+
+.dc-img{height:200px;overflow:hidden;position:relative}
+.dc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.dc:hover .dc-img img{transform:scale(1.04)}
+.dc-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(26,24,20,.3) 100%)}
+.dc-featured{position:absolute;top:12px;left:12px;background:var(--terra);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.dc-verified-badge{position:absolute;top:12px;right:12px;background:rgba(74,124,89,.9);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;display:flex;align-items:center;gap:4px}
+
+.dc-body{padding:1.25rem}
+.dc-name{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--char);display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.dc-check{width:18px;height:18px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dc-check svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.dc-niche{font-size:12px;color:var(--text-3);margin-bottom:1rem}
+.dc-stats{display:flex;gap:1.25rem;padding-top:1rem;border-top:1px solid var(--border)}
+.dc-stat-val{font-family:var(--fd);font-size:19px;font-weight:700;color:var(--char);display:block;line-height:1}
+.dc-stat-lbl{font-size:10px;color:var(--text-3);display:block;text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+
+.dir-empty{text-align:center;padding:4rem 2rem;color:var(--text-3);font-size:15px}
+
+.dir-cta-strip{background:var(--char);padding:4rem 5vw;text-align:center}
+.dir-cta-h2{font-family:var(--fd);font-size:clamp(28px,5vw,50px);font-weight:700;color:#fff;margin-bottom:.75rem}
+.dir-cta-sub{font-size:16px;color:rgba(255,255,255,.5);max-width:440px;margin:0 auto 2rem;line-height:1.65}
+
+@media(max-width:600px){.dir-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nav-logo"><div class="nav-dot"></div>Rising Digitally</a>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/apply">Get My Profile</a></li></ul>
+  <div class="nav-right"><a href="/apply" class="btn btn-md btn-terra">Get My Profile →</a></div>
+</nav>
+
+<div class="dir-hero">
+  <h1 class="dir-h1">Creators Who Stopped<br>Getting <em>Ignored</em></h1>
+  <p class="dir-sub">Every creator here is KOL verified and getting real brand replies. Browse their profiles — then get yours.</p>
+  <div class="dir-filters">
+    <div class="filter-pill active" onclick="filterDir('all',this)">All Niches</div>
+    <div class="filter-pill" onclick="filterDir('lifestyle',this)">Lifestyle</div>
+    <div class="filter-pill" onclick="filterDir('fitness',this)">Fitness</div>
+    <div class="filter-pill" onclick="filterDir('fashion',this)">Fashion</div>
+    <div class="filter-pill" onclick="filterDir('beauty',this)">Beauty</div>
+    <div class="filter-pill" onclick="filterDir('tech',this)">Tech</div>
+    <div class="filter-pill" onclick="filterDir('food',this)">Food</div>
+    <div class="filter-pill" onclick="filterDir('ugc',this)">UGC</div>
+    <div class="filter-pill" onclick="filterDir('travel',this)">Travel</div>
+  </div>
+</div>
+
+<div class="dir-body">
+  <div class="dir-toolbar">
+    <div class="dir-count" id="dir-count">Loading creators…</div>
+    <a href="/apply" class="btn btn-md btn-terra">Get My Profile →</a>
+  </div>
+  <div class="dir-grid" id="dir-grid"><div class="dir-empty">Loading…</div></div>
+</div>
+
+<div class="dir-cta-strip">
+  <div class="dir-cta-h2">Want to be on this page?</div>
+  <p class="dir-cta-sub">Get your KOL-ready creator profile live in 24 hours. One-time investment. No monthly fees.</p>
+  <div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap">
+    <a href="/apply?plan=professional" class="btn btn-xl btn-terra">Get My Profile →</a>
+    <a href="/#pricing" class="btn btn-xl btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)">See Pricing</a>
+  </div>
+</div>
+
+<footer class="footer" style="margin-top:0">
+  <a href="/" class="footer-logo">Rising Digitally</a>
+  <p>© 2025 Rising Digitally · Transforming Influencers Into Key Opinion Leaders</p>
+  <a href="/apply" class="btn btn-sm btn-terra">Get Started →</a>
+</footer>
+
+<script>
+var allCreators = [];
+
+async function loadCreators() {
+  try {
+    var res = await fetch('/api/creators');
+    if (!res.ok) throw new Error();
+    allCreators = await res.json();
+    renderDir(allCreators);
+  } catch(e) {
+    document.getElementById('dir-grid').innerHTML = '<div class="dir-empty">No creators yet. <a href="/apply" style="color:var(--terra)">Be the first →</a></div>';
+    document.getElementById('dir-count').innerHTML = '';
+  }
+}
+
+function renderDir(creators) {
+  var grid = document.getElementById('dir-grid');
+  var count = document.getElementById('dir-count');
+  count.innerHTML = '<strong>' + creators.length + '</strong> verified KOL' + (creators.length !== 1 ? 's' : '');
+  if (!creators.length) {
+    grid.innerHTML = '<div class="dir-empty">No creators in this category yet. <a href="/apply" style="color:var(--terra)">Be the first →</a></div>';
+    return;
+  }
+  grid.innerHTML = creators.map(function(c) {
+    var initials = (c.name||'C').split(' ').map(function(n){return n.charAt(0);}).join('').slice(0,2).toUpperCase();
+    var stat = c.stats && c.stats[0];
+    return '<a class="dc" href="/creator/' + c.username + '">' +
+      '<div class="dc-img">' +
+        (c.profile_image ? '<img src="'+c.profile_image+'" alt="'+c.name+'" onerror="this.parentElement.innerHTML=\'<div style=height:200px;background:var(--cream-3);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:60px;font-weight:700;color:rgba(26,24,20,.12)\'>'+initials+'</div>\'">' : '<div style="height:200px;background:var(--cream-3);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:60px;font-weight:700;color:rgba(26,24,20,.12)">'+initials+'</div>') +
+        '<div class="dc-overlay"></div>' +
+        '<div class="dc-featured">✓ KOL Featured</div>' +
+        '<div class="dc-verified-badge">✓ Verified</div>' +
+      '</div>' +
+      '<div class="dc-body">' +
+        '<div class="dc-name">' + (c.name||'Creator') + '<div class="dc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div></div>' +
+        '<div class="dc-niche">' + (c.niche||'Creator') + (c.location ? ' · ' + c.location : '') + '</div>' +
+        (stat ? '<div class="dc-stats"><div><span class="dc-stat-val">' + (stat.followers||'—') + '</span><span class="dc-stat-lbl">' + stat.platform + '</span></div>' + (stat.engagementRate ? '<div><span class="dc-stat-val">' + stat.engagementRate + '</span><span class="dc-stat-lbl">Eng. Rate</span></div>' : '') + '</div>' : '') +
+      '</div>' +
+    '</a>';
+  }).join('');
+}
+
+function filterDir(niche, el) {
+  document.querySelectorAll('.filter-pill').forEach(function(p){ p.classList.remove('active'); });
+  el.classList.add('active');
+  if (niche === 'all') { renderDir(allCreators); return; }
+  renderDir(allCreators.filter(function(c){ return (c.niche||'').toLowerCase().indexOf(niche) !== -1; }));
+}
+
+loadCreators();
+</script>
+</body>
+</html>

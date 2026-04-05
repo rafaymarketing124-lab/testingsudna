@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rising Digitally — Stop Getting Ghosted. Start Getting Paid.</title>
+<meta name="description" content="Transform from an ignored creator to an in-demand Key Opinion Leader. Professional media kits, outreach templates, and brand deals. Built by people who've managed 2,000+ influencers.">
+<link rel="stylesheet" href="/style.css">
+<style>
+
+/* ═══ ANNOUNCEMENT BAR ═══ */
+.announce-bar{background:var(--char);color:#fff;text-align:center;padding:10px 2rem;font-size:13px;font-weight:500;letter-spacing:.02em;position:relative;z-index:300}
+.announce-bar strong{color:var(--gold-l)}
+.announce-bar a{color:var(--gold-l);text-decoration:underline;margin-left:8px}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 5vw 80px;gap:5rem;position:relative;overflow:hidden;background:var(--cream)}
+
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(var(--cream-3) 1px,transparent 1px);background-size:28px 28px;opacity:.45;pointer-events:none}
+
+.hero-left{position:relative;z-index:1}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-bg);border:1px solid var(--gold-b);border-radius:100px;padding:6px 16px 6px 8px;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.04em;margin-bottom:1.75rem}
+.hero-badge-dot{width:22px;height:22px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-badge-dot svg{width:12px;height:12px;fill:var(--char)}
+
+.hero-h1{font-family:var(--fd);font-size:clamp(38px,4.8vw,70px);font-weight:900;line-height:1.03;letter-spacing:-.025em;color:var(--char);margin-bottom:1.5rem}
+.hero-h1 em{display:block;font-style:italic;color:var(--terra)}
+
+.hero-sub{font-size:17px;color:var(--text-2);line-height:1.72;max-width:480px;margin-bottom:2rem}
+.hero-sub strong{color:var(--char);font-weight:600}
+
+.hero-pains{display:flex;flex-direction:column;gap:8px;margin-bottom:2.25rem}
+.hero-pain{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--text-2)}
+.pain-x{width:20px;height:20px;background:rgba(220,38,38,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#dc2626;flex-shrink:0}
+
+.hero-ctas{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
+
+.hero-trust{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.ht{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
+.ht-check{width:16px;height:16px;background:var(--sage-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ht-check svg{width:8px;height:8px;fill:none;stroke:var(--sage);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* HERO RIGHT */
+.hero-right{position:relative;z-index:1}
+
+.hero-card{background:#fff;border:1px solid var(--border-2);border-radius:24px;overflow:hidden;box-shadow:0 8px 40px rgba(26,24,20,.1),0 2px 8px rgba(26,24,20,.06)}
+
+.hc-img{height:220px;overflow:hidden;position:relative}
+.hc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hc-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(26,24,20,.4) 100%)}
+
+.hc-body{padding:1.5rem}
+.hc-top{display:flex;align-items:center;gap:12px;margin-top:-46px;margin-bottom:1rem;position:relative}
+.hc-avatar{width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:var(--cream-3);display:block;flex-shrink:0}
+.hc-badge-verified{margin-left:auto;margin-top:30px;background:var(--sage-bg);border:1px solid var(--sage-b);color:var(--sage);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+
+.hc-name{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--char);margin-bottom:2px}
+.hc-niche{font-size:12px;color:var(--text-3);margin-bottom:1rem}
+.hc-stats{display:flex;gap:1.5rem;padding-top:1rem;border-top:1px solid var(--border);margin-bottom:1rem}
+.hcs-val{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--char);display:block;line-height:1}
+.hcs-lbl{font-size:10px;color:var(--text-3);display:block;text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+
+.brand-reply{background:var(--char);border-radius:0 14px 14px 14px;padding:12px 16px;font-size:13px;color:rgba(255,255,255,.85);line-height:1.5}
+.brand-reply-lbl{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+
+.hero-float{position:absolute;top:-24px;right:-20px;background:var(--terra);color:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 4px 20px rgba(196,97,58,.4)}
+.hf-num{font-family:var(--fd);font-size:30px;font-weight:700;line-height:1;display:block}
+.hf-lbl{font-size:11px;opacity:.8;display:block;margin-top:2px}
+
+/* ═══ LIVE COUNTER BAR ═══ */
+.live-bar{background:var(--char-2);padding:1.25rem 5vw;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;overflow:hidden}
+.lb-item{display:flex;align-items:center;gap:10px;color:#fff}
+.lb-val{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--gold-l);line-height:1}
+.lb-lbl{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em}
+.lb-divider{width:1px;height:36px;background:rgba(255,255,255,.1)}
+.live-dot{width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulseGlow 2s infinite;flex-shrink:0}
+@keyframes pulseGlow{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{opacity:.8;box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+
+/* ═══ TRUST / CREATOR GRID ═══ */
+.trust-section{background:var(--cream-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 5vw}
+.trust-inner{max-width:1060px;margin:0 auto;text-align:center}
+.trust-label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:2rem}
+.trust-faces{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:1.25rem}
+.tf{width:56px;height:56px;border-radius:50%;border:3px solid var(--cream-2);object-fit:cover;margin-left:-12px;background:var(--cream-3);display:block;transition:transform var(--t)}
+.tf:first-child{margin-left:0}
+.tf:hover{transform:scale(1.1);z-index:1}
+.trust-count{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--char);margin-top:.5rem}
+.trust-count span{color:var(--text-3);font-weight:400;font-size:14px}
+.trust-stats-row{display:flex;align-items:center;justify-content:center;gap:3rem;margin-top:2rem;flex-wrap:wrap}
+.tsr-item{text-align:center}
+.tsr-val{font-family:var(--fd);font-size:42px;font-weight:700;color:var(--char);line-height:1;display:block}
+.tsr-val span{color:var(--terra)}
+.tsr-lbl{font-size:12px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;display:block}
+
+/* ═══ PAINFUL TRUTH ═══ */
+.pain-section{background:var(--char);padding:6rem 5vw}
+.pain-eyebrow{color:var(--terra-l)!important}
+.pain-eyebrow::before{background:var(--terra-l)!important}
+.pain-h2{color:#fff!important}
+.pain-sub{color:rgba(255,255,255,.55)!important}
+.pain-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.pain-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:2rem;text-align:center}
+.pst-pct{font-family:var(--fd);font-size:52px;font-weight:700;color:var(--terra-l);display:block;line-height:1;margin-bottom:.5rem}
+.pst-lbl{font-size:14px;color:rgba(255,255,255,.6);line-height:1.5}
+
+.dm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:3rem}
+.dm-card{background:rgba(255,255,255,.04);border:1px solid rgba(220,38,38,.15);border-radius:14px;padding:1.5rem}
+.dm-label{font-size:10px;font-weight:700;color:rgba(220,38,38,.7);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.75rem}
+.dm-text{font-size:14px;color:rgba(255,255,255,.6);line-height:1.6;font-style:italic;margin-bottom:.75rem}
+.dm-reason{font-size:12px;color:rgba(220,38,38,.7);display:flex;align-items:center;gap:6px}
+
+/* ═══ BEFORE/AFTER ═══ */
+.ba-section{background:var(--cream-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:6rem 5vw}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem}
+.ba-card{border-radius:24px;padding:2.5rem 2rem}
+.ba-before{background:#fff;border:1.5px solid rgba(220,38,38,.12)}
+.ba-after{background:var(--char);border:1.5px solid var(--char-2)}
+.ba-lbl{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+.ba-before .ba-lbl{color:#dc2626}
+.ba-after .ba-lbl{color:var(--terra-l)}
+.ba-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:14px;line-height:1.55}
+.ba-before .ba-row{color:var(--text-2)}
+.ba-after .ba-row{color:rgba(255,255,255,.75)}
+.ba-ico{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:10px;font-weight:700}
+.ba-before .ba-ico{background:rgba(220,38,38,.1);color:#dc2626}
+.ba-after .ba-ico{background:rgba(74,124,89,.25);color:#6ee7a0}
+
+/* ═══ HOW IT WORKS ═══ */
+.steps-section{padding:6rem 5vw;background:var(--cream)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:24px;overflow:hidden;margin-top:3.5rem}
+.step{background:var(--cream);padding:2.5rem 1.75rem;position:relative;transition:background var(--t)}
+.step:hover{background:var(--cream-2)}
+.step-num{font-family:var(--fd);font-size:64px;font-weight:700;color:rgba(196,97,58,.08);line-height:1;display:block;margin-bottom:.75rem}
+.step-tag{font-size:11px;font-weight:700;color:var(--terra);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem;display:block}
+.step-title{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--char);margin-bottom:.6rem;line-height:1.2}
+.step-desc{font-size:13px;color:var(--text-2);line-height:1.65}
+
+/* ═══ CREATOR SHOWCASE ═══ */
+.showcase-section{padding:6rem 5vw;background:var(--cream-2)}
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-top:3.5rem}
+.sc-card{background:#fff;border:1px solid var(--border-2);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;display:block;transition:transform var(--t),box-shadow var(--t)}
+.sc-card:hover{transform:translateY(-5px);box-shadow:var(--sh3)}
+.sc-img{height:200px;overflow:hidden;position:relative}
+.sc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.sc-card:hover .sc-img img{transform:scale(1.04)}
+.sc-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(26,24,20,.3) 100%)}
+.sc-featured{position:absolute;top:12px;left:12px;background:var(--terra);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.sc-body{padding:1.25rem}
+.sc-name{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--char);display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.sc-check{width:18px;height:18px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-check svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sc-niche{font-size:12px;color:var(--text-3);margin-bottom:1rem}
+.sc-stats{display:flex;gap:1.25rem;padding-top:1rem;border-top:1px solid var(--border)}
+.sc-stat-val{font-family:var(--fd);font-size:19px;font-weight:700;color:var(--char);display:block;line-height:1}
+.sc-stat-lbl{font-size:10px;color:var(--text-3);display:block;text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.sc-placeholder{background:var(--cream);border:1.5px dashed var(--border-2);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;text-align:center;padding:2rem}
+
+/* ═══ VIDEO TESTIMONIALS ═══ */
+.video-section{background:var(--char);padding:6rem 5vw}
+.video-eyebrow{color:var(--terra-l)!important}
+.video-eyebrow::before{background:var(--terra-l)!important}
+.video-h2{color:#fff!important}
+.video-sub{color:rgba(255,255,255,.55)!important}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3.5rem}
+.video-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden}
+.video-embed{aspect-ratio:16/9;background:#000}
+.video-embed iframe{width:100%;height:100%;border:none;display:block}
+.video-meta{padding:1.25rem}
+.video-quote{font-family:var(--fd);font-size:15px;font-style:italic;color:rgba(255,255,255,.8);line-height:1.65;margin-bottom:1rem}
+.video-author{display:flex;align-items:center;gap:10px}
+.video-av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--char-3)}
+.video-name{font-size:13px;font-weight:600;color:#fff}
+.video-role{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px}
+
+/* ═══ WHAT YOU GET ═══ */
+.value-section{padding:6rem 5vw;background:var(--cream)}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3.5rem}
+.vi{background:#fff;border:1px solid var(--border-2);border-radius:20px;padding:2rem;transition:transform var(--t),box-shadow var(--t)}
+.vi:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.vi-icon{width:52px;height:52px;background:var(--cream-2);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:24px}
+.vi-name{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--char);margin-bottom:.5rem;line-height:1.2}
+.vi-desc{font-size:14px;color:var(--text-2);line-height:1.65}
+.vi-val{margin-top:1rem;font-size:12px;font-weight:700;color:var(--terra);letter-spacing:.04em}
+.vi-bonus{border:1px solid var(--gold-b);background:var(--gold-bg)}
+
+/* ═══ WHY US ═══ */
+.whyus-section{background:var(--char-2);padding:6rem 5vw}
+.whyus-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1060px;margin:3.5rem auto 0}
+.whyus-img-col{position:relative}
+.whyus-img{width:100%;border-radius:20px;object-fit:cover;height:460px;display:block}
+.whyus-float{position:absolute;bottom:-20px;right:-20px;background:var(--terra);color:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 8px 30px rgba(196,97,58,.4);text-align:center}
+.wf-num{font-family:var(--fd);font-size:36px;font-weight:700;line-height:1;display:block}
+.wf-lbl{font-size:12px;opacity:.8;display:block;margin-top:4px}
+.whyus-text-col{}
+.whyus-eyebrow{color:var(--terra-l)!important}
+.whyus-eyebrow::before{background:var(--terra-l)!important}
+.whyus-h2{color:#fff!important}
+.whyus-body{font-size:15px;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:1.5rem}
+.whyus-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.ws-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.25rem}
+.ws-val{font-family:var(--fd);font-size:32px;font-weight:700;color:var(--gold-l);display:block;line-height:1}
+.ws-lbl{font-size:12px;color:rgba(255,255,255,.45);display:block;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+
+/* ═══ PRICING ═══ */
+.pricing-section{padding:6rem 5vw;background:var(--cream-2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem;align-items:start}
+.pc-card{background:#fff;border:1px solid var(--border-2);border-radius:24px;padding:2.5rem 2rem;position:relative;transition:transform var(--t),box-shadow var(--t)}
+.pc-card:hover{transform:translateY(-4px);box-shadow:var(--sh3)}
+.pc-popular{border:2px solid var(--terra);transform:scale(1.03)}
+.pc-popular:hover{transform:scale(1.03) translateY(-4px)}
+.pc-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 16px;border-radius:100px;white-space:nowrap}
+.pc-tier{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem}
+.pc-name{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--char);margin-bottom:.5rem}
+.pc-tagline{font-size:13px;color:var(--text-3);margin-bottom:1.75rem;line-height:1.5}
+.pc-was{font-size:16px;color:var(--text-3);text-decoration:line-through;margin-bottom:.25rem}
+.pc-price{display:flex;align-items:baseline;gap:4px;margin-bottom:.25rem}
+.pc-currency{font-family:var(--fd);font-size:24px;color:var(--char-3);align-self:flex-start;margin-top:8px}
+.pc-amount{font-family:var(--fd);font-size:58px;font-weight:700;color:var(--char);line-height:1}
+.pc-freq{font-size:13px;color:var(--text-3);margin-bottom:2rem}
+.pc-items{display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.pci{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--char);line-height:1.45}
+.pci-check{width:18px;height:18px;background:var(--sage-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pci-check svg{width:9px;height:9px;fill:none;stroke:var(--sage);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pci-x{width:18px;height:18px;background:rgba(220,38,38,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:9px;color:#dc2626;font-weight:700}
+.pc-guarantee{background:var(--sage-bg);border:1px solid var(--sage-b);border-radius:10px;padding:12px;font-size:12px;color:var(--sage);display:flex;align-items:center;gap:7px;margin-top:1rem}
+.pc-scarcity{text-align:center;font-size:12px;font-weight:600;color:var(--terra);margin-top:.75rem}
+
+/* ═══ SAVINGS CALLOUT ═══ */
+.savings-bar{background:var(--terra);padding:3rem 5vw;text-align:center}
+.savings-h2{font-family:var(--fd);font-size:clamp(24px,4vw,44px);font-weight:700;color:#fff;margin-bottom:.5rem}
+.savings-sub{font-size:16px;color:rgba(255,255,255,.75);margin-bottom:1.5rem}
+.savings-amount{font-family:var(--fd);font-size:clamp(48px,8vw,96px);font-weight:900;color:#fff;line-height:1;margin:.75rem 0}
+.savings-note{font-size:14px;color:rgba(255,255,255,.65)}
+
+/* ═══ FAQ ═══ */
+.faq-section{padding:6rem 5vw;background:var(--cream)}
+.faq-list{max-width:720px;margin:3.5rem auto 0}
+.faq-item{border-bottom:1px solid var(--border);padding:1.5rem 0}
+.faq-q{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--char);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;user-select:none;line-height:1.3}
+.faq-icon{width:28px;height:28px;background:var(--cream-2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .2s;font-size:16px;color:var(--char-3)}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--terra);color:#fff}
+.faq-a{font-size:14px;color:var(--text-2);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .4s,padding .3s}
+.faq-item.open .faq-a{max-height:400px;padding-top:1rem}
+
+/* ═══ CTA CLOSER ═══ */
+.cta-closer{padding:7rem 5vw;text-align:center;position:relative;overflow:hidden;background:var(--cream)}
+.cta-closer::before{content:'';position:absolute;inset:0;background-image:radial-gradient(var(--cream-3) 1px,transparent 1px);background-size:28px 28px;opacity:.4;pointer-events:none}
+.cta-h2{font-family:var(--fd);font-size:clamp(34px,5.5vw,72px);font-weight:700;color:var(--char);line-height:1.04;letter-spacing:-.025em;max-width:780px;margin:0 auto 1.5rem;position:relative;z-index:1}
+.cta-h2 em{font-style:italic;color:var(--terra);display:block}
+.cta-sub{font-size:17px;color:var(--text-2);max-width:480px;margin:0 auto 2.5rem;line-height:1.65;position:relative;z-index:1}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:1.25rem}
+.cta-note{font-size:13px;color:var(--text-3);position:relative;z-index:1}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;padding:110px 1.5rem 3rem;gap:3rem}
+  .hero-right{display:none}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .value-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .pc-popular{transform:none}
+  .dm-grid{grid-template-columns:1fr}
+  .pain-stat-row{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:1fr}
+  .whyus-grid{grid-template-columns:1fr}
+  .whyus-img{height:300px}
+}
+
+@media(max-width:600px){
+  .steps-grid{grid-template-columns:1fr}
+  .value-grid{grid-template-columns:1fr}
+  .showcase-grid{grid-template-columns:1fr}
+  .live-bar{gap:1.5rem;flex-direction:column}
+  .lb-divider{display:none}
+  .trust-stats-row{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  🔥 <strong>Limited spots:</strong> Only 20 creator profiles built per week. <a href="/apply">Claim yours →</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" style="top:40px">
+  <a href="/" class="nav-logo"><div class="nav-dot"></div>Rising Digitally</a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#creators">Creators</a></li>
+    <li><a href="#what-you-get">What You Get</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="/apply" class="btn btn-md btn-terra">Get My Profile →</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" style="padding-top:160px">
+  <div class="hero-left">
+    <div class="hero-badge au1">
+      <div class="hero-badge-dot">
+        <svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+      </div>
+      2,000+ Influencers Transformed Globally
+    </div>
+
+    <h1 class="hero-h1 au2">
+      You're Leaving Money On The Table.
+      <em>Stop Getting Ghosted. Start Getting Paid.</em>
+    </h1>
+
+    <p class="hero-sub au3">
+      After working with 2,000+ influencers globally, we discovered the #1 reason creators get ghosted, offered only free products, or never get a response.
+      <strong>It's not your content. It's not your followers. It's how you present yourself.</strong>
+    </p>
+
+    <div class="hero-pains au4">
+      <div class="hero-pain"><div class="pain-x">✕</div>DMs that get deleted before they're even read</div>
+      <div class="hero-pain"><div class="pain-x">✕</div>Accepting free products instead of real payment</div>
+      <div class="hero-pain"><div class="pain-x">✕</div>Back-and-forth emails just to explain who you are</div>
+      <div class="hero-pain"><div class="pain-x">✕</div>Looking amateur next to creators with fewer followers</div>
+    </div>
+
+    <div class="hero-ctas au5">
+      <a href="/apply" class="btn btn-xl btn-terra">Stop Getting Ghosted — See The Solution →</a>
+    </div>
+    <div class="hero-ctas" style="margin-top:.75rem">
+      <a href="#creators" class="btn btn-lg btn-outline">See Real Creator Profiles</a>
+      <a href="#pricing" class="btn btn-lg btn-ghost">View Pricing</a>
+    </div>
+
+    <div class="hero-trust au5">
+      <div class="ht"><div class="ht-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Live in 24hrs</div>
+      <div class="ht"><div class="ht-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>14-day guarantee</div>
+      <div class="ht"><div class="ht-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>5+ years experience</div>
+    </div>
+  </div>
+
+  <!-- HERO RIGHT — Real creator card -->
+  <div class="hero-right au3">
+    <div style="position:relative;margin-top:30px">
+      <div class="hero-float">
+        <span class="hf-num">847</span>
+        <span class="hf-lbl">deals closed this month</span>
+      </div>
+      <div class="hero-card">
+        <div class="hc-img">
+          <img src="https://i.ibb.co/FqK10j0B/Screenshot-2026-04-03-234747.png" alt="Eva Martinez content" onerror="this.style.background='var(--cream-3)'">
+          <div class="hc-overlay"></div>
+        </div>
+        <div class="hc-body">
+          <div class="hc-top">
+            <img class="hc-avatar" src="https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png" alt="Eva Martinez" onerror="this.style.background='var(--cream-3)'">
+            <div class="hc-badge-verified">✓ KOL Featured</div>
+          </div>
+          <div class="hc-name">Eva Martinez</div>
+          <div class="hc-niche">Lifestyle & UGC · Barcelona, Spain</div>
+          <div class="hc-stats">
+            <div><span class="hcs-val">48K</span><span class="hcs-lbl">Instagram</span></div>
+            <div><span class="hcs-val">6.8%</span><span class="hcs-lbl">Eng. Rate</span></div>
+            <div><span class="hcs-val">91K</span><span class="hcs-lbl">TikTok</span></div>
+          </div>
+          <div class="brand-reply">
+            <span class="brand-reply-lbl">Brand replied ·</span>
+            "Hi Eva — we reviewed your profile and we'd love to discuss a paid collab for our Q2 launch. What's your rate?"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE COUNTER -->
+<div class="live-bar">
+  <div class="lb-item"><div class="live-dot"></div><div><span class="lb-val">2,000+</span><span class="lb-lbl">Influencers Transformed</span></div></div>
+  <div class="lb-divider"></div>
+  <div class="lb-item"><div><span class="lb-val">5+</span><span class="lb-lbl">Years Experience</span></div></div>
+  <div class="lb-divider"></div>
+  <div class="lb-item"><div><span class="lb-val">100+</span><span class="lb-lbl">Brand Partners</span></div></div>
+  <div class="lb-divider"></div>
+  <div class="lb-item"><div><span class="lb-val">50+</span><span class="lb-lbl">Countries Served</span></div></div>
+</div>
+
+<!-- TRUST / CREATOR FACES -->
+<div class="trust-section">
+  <div class="trust-inner">
+    <div class="trust-label">Trusted by creators across 50+ countries</div>
+    <div class="trust-faces">
+      <img class="tf" src="https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png" alt="" onerror="this.style.background='var(--cream-3)'">
+      <img class="tf" src="https://i.ibb.co/S4CfRSq3/dacee61c-4379-4f9d-bb14-80382570f80a.jpg" alt="" onerror="this.style.background='var(--cream-3)'">
+      <img class="tf" src="https://i.ibb.co/5hgysP4J/Screenshot-2026-04-03-234706.png" alt="" onerror="this.style.background='var(--cream-3)'">
+      <img class="tf" src="https://i.ibb.co/xSC2S96W/Screenshot-2026-04-03-234650.png" alt="" onerror="this.style.background='var(--cream-3)'">
+      <img class="tf" src="https://i.ibb.co/N2nKP2Yj/Screenshot-2026-04-03-234615.png" alt="" onerror="this.style.background='var(--cream-3)'">
+      <img class="tf" src="https://i.ibb.co/bjBQPHrL/b69f0f4f-2f65-4868-a084-6acb3217f7f0.jpg" alt="" onerror="this.style.background='var(--cream-3)'">
+      <div class="tf" style="background:var(--cream-3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text-3)">+1K</div>
+    </div>
+    <div class="trust-count">2,000+ Creators <span>already transformed</span></div>
+    <div class="trust-stats-row">
+      <div class="tsr-item"><span class="tsr-val">2,000<span>+</span></span><span class="tsr-lbl">Influencers Served</span></div>
+      <div class="tsr-item"><span class="tsr-val">5<span>+</span></span><span class="tsr-lbl">Years Experience</span></div>
+      <div class="tsr-item"><span class="tsr-val">100<span>+</span></span><span class="tsr-lbl">Brand Partners</span></div>
+      <div class="tsr-item"><span class="tsr-val">50<span>+</span></span><span class="tsr-lbl">Countries</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAINFUL TRUTH ═══ -->
+<div class="pain-section" id="problem">
+  <div class="section-inner center">
+    <div class="eyebrow pain-eyebrow eyebrow-center">The Painful Truth</div>
+    <h2 class="h2 pain-h2">This Is What Brands See<br>When You Message Them</h2>
+    <p class="section-sub pain-sub center">We collected data from hundreds of brands. These are the messages that get DELETED instantly.</p>
+
+    <div class="pain-stat-row">
+      <div class="pain-stat"><span class="pst-pct">87%</span><span class="pst-lbl">Of influencer DMs get ignored or deleted instantly</span></div>
+      <div class="pain-stat"><span class="pst-pct">73%</span><span class="pst-lbl">Accept only free products instead of payment</span></div>
+      <div class="pain-stat"><span class="pst-pct">92%</span><span class="pst-lbl">Don't have a media kit or rate card</span></div>
+    </div>
+
+    <div class="dm-grid" style="margin-top:3.5rem">
+      <div class="dm-card">
+        <div class="dm-label">Generic DM #1</div>
+        <div class="dm-text">"Hi! I am interested in collaboration with you. I would like to promote & create interesting content for your product..."</div>
+        <div class="dm-reason">✕ No value proposition — sounds like spam</div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-label">Generic DM #2</div>
+        <div class="dm-text">"I hope this message finds you well. I'd love to collaborate with you to create meaningful content..."</div>
+        <div class="dm-reason">✕ No differentiation — easily ignored</div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-label">Generic DM #3</div>
+        <div class="dm-text">"Hi I am a blogger with a decent reach. I would love to have you on my feed..."</div>
+        <div class="dm-reason">✕ No metrics, no professionalism</div>
+      </div>
+      <div class="dm-card">
+        <div class="dm-label">Generic DM #4</div>
+        <div class="dm-text">"Hello, I would like to collaborate with you for free gifts"</div>
+        <div class="dm-reason">✕ Positions yourself as worthless</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2.5rem;margin-top:3rem;max-width:700px;margin-left:auto;margin-right:auto">
+      <p style="font-family:var(--fd);font-size:clamp(18px,3vw,28px);font-style:italic;color:rgba(255,255,255,.9);line-height:1.5;margin-bottom:1rem">"A good baker is not a good bakery owner. Similarly, a good creator is not automatically good at getting PAID."</p>
+      <p style="font-size:14px;color:rgba(255,255,255,.4)">The difference isn't your content. It's not your followers. It's how you present yourself as a business.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BEFORE / AFTER ═══ -->
+<div class="ba-section">
+  <div class="section-inner">
+    <div class="eyebrow">The Transformation</div>
+    <h2 class="h2">From Ignored<br>To <em>In Demand</em></h2>
+    <p class="section-sub">See the exact differences between influencers who struggle and Key Opinion Leaders who get paid.</p>
+    <div class="ba-grid">
+      <div class="ba-card ba-before">
+        <div class="ba-lbl">✕ Before — Struggling Creator</div>
+        <div class="ba-row"><div class="ba-ico">✕</div>Generic bio: 'Lifestyle blogger | Mom of 2 | DM for collabs'</div>
+        <div class="ba-row"><div class="ba-ico">✕</div>No media kit — brands don't know your worth</div>
+        <div class="ba-row"><div class="ba-ico">✕</div>Long rambling DMs that get ignored</div>
+        <div class="ba-row"><div class="ba-ico">✕</div>Accepting free products because "exposure"</div>
+        <div class="ba-row"><div class="ba-ico">✕</div>Getting ghosted after promotions</div>
+        <div class="ba-row"><div class="ba-ico">✕</div>Chasing brands in DMs daily</div>
+      </div>
+      <div class="ba-card ba-after">
+        <div class="ba-lbl">✓ After — Key Opinion Leader</div>
+        <div class="ba-row"><div class="ba-ico">✓</div>Professional bio with niche, demographics, and clear CTA</div>
+        <div class="ba-row"><div class="ba-ico">✓</div>Stunning media kit with engagement rates and case studies</div>
+        <div class="ba-row"><div class="ba-ico">✓</div>Concise, value-focused outreach that gets responses</div>
+        <div class="ba-row"><div class="ba-ico">✓</div>Confidently quoting rates with data to back them up</div>
+        <div class="ba-row"><div class="ba-ico">✓</div>Professional contracts and payment terms in place</div>
+        <div class="ba-row"><div class="ba-ico">✓</div>Brands finding and reaching out to YOU</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <p style="font-family:var(--fd);font-size:clamp(18px,2.5vw,26px);font-style:italic;color:var(--char);margin-bottom:1.5rem">It doesn't matter if you have 1K or 1M followers.<br>You need to brand yourself as a Key Opinion Leader.</p>
+      <a href="/apply" class="btn btn-xl btn-terra">Transform My Profile →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<div class="steps-section" id="how-it-works">
+  <div class="section-inner">
+    <div class="eyebrow">How It Works</div>
+    <h2 class="h2">From Application<br>To <em>Brand Deals</em> in 4 Steps</h2>
+    <p class="section-sub">We handle the positioning, design, and strategy. You handle closing the deals.</p>
+    <div class="steps-grid">
+      <div class="step"><span class="step-num">01</span><span class="step-tag">Step One</span><div class="step-title">Apply in 10 Minutes</div><p class="step-desc">Fill out our form with your niche, stats, links, and content samples. No design skills needed — we do everything.</p></div>
+      <div class="step"><span class="step-num">02</span><span class="step-tag">Step Two</span><div class="step-title">We Build Your Profile</div><p class="step-desc">Our team crafts your brand-facing bio, layouts your stats, builds your gallery, and publishes your professional profile.</p></div>
+      <div class="step"><span class="step-num">03</span><span class="step-tag">Step Three</span><div class="step-title">Share Your Link</div><p class="step-desc">One clean URL — risingdigitally.io/creator/you. Drop it in your bio, pitch emails, and DMs. It works everywhere.</p></div>
+      <div class="step"><span class="step-num">04</span><span class="step-tag">Step Four</span><div class="step-title">Close More Deals</div><p class="step-desc">Brands see your stats, content, and positioning in one place. That turns brand interest into actual paid collaborations.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="/apply" class="btn btn-xl btn-terra">Start My Transformation →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CREATOR SHOWCASE ═══ -->
+<div class="showcase-section" id="creators">
+  <div class="section-inner center">
+    <div class="eyebrow eyebrow-center">Featured Creators</div>
+    <h2 class="h2">Profiles That Get Responses</h2>
+    <p class="section-sub center">These creators stopped getting ghosted. Yours could be next — or you could keep sending DMs into the void.</p>
+
+    <div class="showcase-grid" id="creators-grid">
+      <a class="sc-card" href="/creator/evamartinez">
+        <div class="sc-img">
+          <img src="https://i.ibb.co/FqK10j0B/Screenshot-2026-04-03-234747.png" alt="Eva Martinez" onerror="this.style.background='var(--cream-3)'">
+          <div class="sc-img-overlay"></div>
+          <div class="sc-featured">✓ KOL Featured</div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Eva Martinez <div class="sc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div></div>
+          <div class="sc-niche">Lifestyle & UGC · Barcelona, Spain</div>
+          <div class="sc-stats">
+            <div><span class="sc-stat-val">48K</span><span class="sc-stat-lbl">Instagram</span></div>
+            <div><span class="sc-stat-val">6.8%</span><span class="sc-stat-lbl">Eng. Rate</span></div>
+            <div><span class="sc-stat-val">91K</span><span class="sc-stat-lbl">TikTok</span></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="sc-card" href="/creator/rafay">
+        <div class="sc-img">
+          <img src="https://i.ibb.co/S4CfRSq3/dacee61c-4379-4f9d-bb14-80382570f80a.jpg" alt="Muhammad Rafay" onerror="this.style.background='var(--cream-3)'">
+          <div class="sc-img-overlay"></div>
+          <div class="sc-featured">✓ KOL Featured</div>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Muhammad Rafay <div class="sc-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div></div>
+          <div class="sc-niche">Marketing & Brand Strategy · Karachi</div>
+          <div class="sc-stats">
+            <div><span class="sc-stat-val">12K</span><span class="sc-stat-lbl">LinkedIn</span></div>
+            <div><span class="sc-stat-val">4,000+</span><span class="sc-stat-lbl">Campaigns</span></div>
+          </div>
+        </div>
+      </a>
+
+      <div class="sc-card sc-placeholder" style="cursor:default">
+        <div style="font-size:42px;margin-bottom:1rem">✦</div>
+        <div style="font-family:var(--fd);font-size:20px;font-weight:700;color:var(--char);margin-bottom:.5rem">Your Profile Here</div>
+        <p style="font-size:13px;color:var(--text-3);max-width:180px;line-height:1.5;margin-bottom:1.5rem">Join creators already getting real brand replies.</p>
+        <a href="/apply" class="btn btn-md btn-terra">Get Mine →</a>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/creators" class="btn btn-lg btn-outline">See All KOL Profiles →</a>
+      <a href="/apply" class="btn btn-lg btn-terra">Get My Profile →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ VIDEO TESTIMONIALS ═══ -->
+<div class="video-section" id="testimonials">
+  <div class="section-inner center">
+    <div class="eyebrow video-eyebrow eyebrow-center">Creator Stories</div>
+    <h2 class="h2 video-h2">They Were Exactly Where You Are</h2>
+    <p class="section-sub video-sub center">Before their profiles went live, they were getting ghosted too.</p>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" allowfullscreen loading="lazy" title="Creator testimonial"></iframe>
+        </div>
+        <div class="video-meta">
+          <p class="video-quote">"I sent my profile link to 12 brands. 7 replied within 48 hours. I closed 3 paid deals in the first week. Before this I hadn't closed a paid deal in 4 months."</p>
+          <div class="video-author">
+            <img class="video-av" src="https://i.ibb.co/tw0Y7c2Q/Screenshot-2026-04-03-234800.png" alt="Eva" onerror="this.style.background='#444'">
+            <div><div class="video-name">Eva M.</div><div class="video-role">Lifestyle · 48K Instagram</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" allowfullscreen loading="lazy" title="Creator testimonial 2"></iframe>
+        </div>
+        <div class="video-meta">
+          <p class="video-quote">"Brands were offering me free products. After my profile went live, the first brand that saw it offered me $600 for one video. The page communicates value differently."</p>
+          <div class="video-author">
+            <img class="video-av" src="https://i.ibb.co/N2nKP2Yj/Screenshot-2026-04-03-234615.png" alt="Creator" onerror="this.style.background='#444'">
+            <div><div class="video-name">Sofia A.</div><div class="video-role">Beauty · 31K Instagram</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/ZZ5LpwO-An4" allowfullscreen loading="lazy" title="Creator testimonial 3"></iframe>
+        </div>
+        <div class="video-meta">
+          <p class="video-quote">"I have 31K followers. My friend has 80K. Brands now reach out to me more than her. Presentation beats follower count every single time."</p>
+          <div class="video-author">
+            <img class="video-av" src="https://i.ibb.co/xSC2S96W/Screenshot-2026-04-03-234650.png" alt="Creator" onerror="this.style.background='#444'">
+            <div><div class="video-name">Zara K.</div><div class="video-role">Fashion · 31K Instagram</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WHAT YOU GET ═══ -->
+<div class="value-section" id="what-you-get">
+  <div class="section-inner">
+    <div class="eyebrow">Everything You Need</div>
+    <h2 class="h2">One Investment.<br><em>Years of Returns.</em></h2>
+    <p class="section-sub">This isn't just a media kit. It's a complete personal branding system that pays for itself in your first 1–2 brand deals.</p>
+
+    <div class="value-grid">
+      <div class="vi">
+        <div class="vi-icon">📋</div>
+        <div class="vi-name">Custom Media Kit & Rate Card</div>
+        <p class="vi-desc">Professionally designed, tailored to your brand, niche, and audience. Includes engagement metrics, demographics, case studies, and tiered pricing packages.</p>
+        <div class="vi-val">Value: $300+ standalone</div>
+      </div>
+      <div class="vi">
+        <div class="vi-icon">✍️</div>
+        <div class="vi-name">Customized Outreach Templates</div>
+        <p class="vi-desc">Ready-made reply templates and pitch scripts designed specifically for you. Communicate with flow, respond professionally, close deals faster.</p>
+        <div class="vi-val">Value: $150+ standalone</div>
+      </div>
+      <div class="vi">
+        <div class="vi-icon">🛡️</div>
+        <div class="vi-name">Payment Protection Resources</div>
+        <p class="vi-desc">Legal templates and professional scripts to handle brands that ghost you after promotions. Get paid for your work — without 10 emotional messages.</p>
+        <div class="vi-val">Value: Priceless</div>
+      </div>
+      <div class="vi vi-bonus">
+        <div class="vi-icon">📚</div>
+        <div class="vi-name">KOL Mastery eBook <span class="badge badge-gold" style="vertical-align:middle;font-size:9px;margin-left:6px">BONUS</span></div>
+        <p class="vi-desc">Complete guide on becoming a Key Opinion Leader regardless of follower count. Learn to leverage your voice and command premium rates.</p>
+        <div class="vi-val" style="color:var(--gold)">Bonus: $97 value — free</div>
+      </div>
+      <div class="vi vi-bonus">
+        <div class="vi-icon">📈</div>
+        <div class="vi-name">Organic Growth Playbook <span class="badge badge-gold" style="vertical-align:middle;font-size:9px;margin-left:6px">BONUS</span></div>
+        <p class="vi-desc">Platform-specific strategies for Stories, Carousels, Videos, Captions, and Bio optimization. Stop posting like a user — post like someone who understands the algorithm.</p>
+        <div class="vi-val" style="color:var(--gold)">Bonus: $97 value — free</div>
+      </div>
+      <div class="vi vi-bonus">
+        <div class="vi-icon">📅</div>
+        <div class="vi-name">Day-to-Day Creator Guide <span class="badge badge-gold" style="vertical-align:middle;font-size:9px;margin-left:6px">BONUS</span></div>
+        <p class="vi-desc">Your daily companion for content creation, engagement strategies, and building authority in your niche. Turn every post into a business asset.</p>
+        <div class="vi-val" style="color:var(--gold)">Bonus: $97 value — free</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="/apply" class="btn btn-xl btn-terra">Get Everything →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WHY US ═══ -->
+<div class="whyus-section">
+  <div class="section-inner">
+    <div class="whyus-grid">
+      <div class="whyus-img-col">
+        <img class="whyus-img" src="https://i.ibb.co/fVhZSB0S/8a376e1e-f8d8-4c00-963f-1a7e13f95942.jpg" alt="Rising Digitally team" onerror="this.style.background='var(--char-3)'">
+        <div class="whyus-float">
+          <span class="wf-num">5+</span>
+          <span class="wf-lbl">Years In The Trenches</span>
+        </div>
+      </div>
+      <div class="whyus-text-col">
+        <div class="eyebrow whyus-eyebrow">Why Trust Us</div>
+        <h2 class="h2 whyus-h2">5 Years In The Trenches<br>With Influencers & Brands</h2>
+        <p class="whyus-body">We've worked with hundreds of brands and thousands of content creators globally in almost every niche and size of following. We've seen what works, what doesn't, and exactly why some creators thrive while others struggle.</p>
+        <p class="whyus-body">The #1 problem: Most people start posting content without the intention of being an influencer. Over time, followers increase, and they become good at creating content. But social media is a proper business. The creators who win aren't just good at content — they're good at <strong style="color:var(--gold-l)">BUSINESS.</strong></p>
+        <div class="whyus-stats">
+          <div class="ws-item"><span class="ws-val">2,000+</span><span class="ws-lbl">Influencers Transformed</span></div>
+          <div class="ws-item"><span class="ws-val">100+</span><span class="ws-lbl">Brand Partners</span></div>
+          <div class="ws-item"><span class="ws-val">50+</span><span class="ws-lbl">Countries Served</span></div>
+          <div class="ws-item"><span class="ws-val">5+</span><span class="ws-lbl">Years Experience</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SAVINGS CALLOUT ═══ -->
+<div class="savings-bar">
+  <p class="savings-note">Average influencer loses this much per month from unprofessional outreach:</p>
+  <div class="savings-amount">$500–$2,000</div>
+  <p class="savings-h2">That's $6,000–$24,000/year you're leaving on the table</p>
+  <p class="savings-sub">One investment today pays for itself in your first 1–2 brand deals.</p>
+  <a href="#pricing" class="btn btn-xl btn-dark" style="margin-top:1rem">See Pricing →</a>
+</div>
+
+<!-- ═══ PRICING ═══ -->
+<div class="pricing-section" id="pricing">
+  <div class="section-inner center">
+    <div class="eyebrow eyebrow-center">Investment Options</div>
+    <h2 class="h2">Choose Your Transformation</h2>
+    <p class="section-sub center">One-time investment. Lifetime value. Pays for itself in your first brand deal.</p>
+
+    <div class="pricing-grid">
+
+      <!-- STARTER -->
+      <div class="pc-card">
+        <div class="pc-tier">Starter</div>
+        <div class="pc-name">Starter</div>
+        <div class="pc-tagline">Perfect for creators just starting their brand journey</div>
+        <div class="pc-was">$197</div>
+        <div class="pc-price"><span class="pc-currency">$</span><span class="pc-amount">97</span></div>
+        <div class="pc-freq">one-time payment</div>
+        <div class="pc-items">
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Custom Media Kit Design</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Basic Rate Card Template</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>5 Outreach Templates</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Bio Optimization Guide</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Email Support</div>
+          <div class="pci"><div class="pci-x">✕</div><span style="color:var(--text-3)">KOL Mastery eBook</span></div>
+          <div class="pci"><div class="pci-x">✕</div><span style="color:var(--text-3)">Payment Protection</span></div>
+          <div class="pci"><div class="pci-x">✕</div><span style="color:var(--text-3)">1-on-1 Strategy Call</span></div>
+        </div>
+        <a href="/apply?plan=starter" class="btn btn-lg btn-outline w-full">Get Started</a>
+        <div class="pc-guarantee" style="margin-top:1rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+          14-day satisfaction guarantee
+        </div>
+      </div>
+
+      <!-- PROFESSIONAL (POPULAR) -->
+      <div class="pc-card pc-popular">
+        <div class="pc-badge">MOST POPULAR</div>
+        <div class="pc-tier">Professional</div>
+        <div class="pc-name">Professional</div>
+        <div class="pc-tagline">For serious creators ready to monetize their influence</div>
+        <div class="pc-was">$397</div>
+        <div class="pc-price"><span class="pc-currency">$</span><span class="pc-amount">197</span></div>
+        <div class="pc-freq">one-time payment</div>
+        <div class="pc-items">
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Premium Media Kit Design</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Advanced Rate Card with Packages</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>15 Customized Outreach Templates</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Payment Protection Templates</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>KOL Mastery eBook</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Organic Growth Playbook</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Priority Support + 1 Revision</div>
+          <div class="pci"><div class="pci-x">✕</div><span style="color:var(--text-3)">1-on-1 Strategy Call</span></div>
+        </div>
+        <a href="/apply?plan=professional" class="btn btn-xl btn-terra w-full">Most Popular →</a>
+        <div class="pc-guarantee" style="margin-top:1rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+          14-day satisfaction guarantee
+        </div>
+        <div class="pc-scarcity">⚡ Only 20 spots/week — filling fast</div>
+      </div>
+
+      <!-- ELITE -->
+      <div class="pc-card">
+        <div class="pc-tier">Elite</div>
+        <div class="pc-name">Elite</div>
+        <div class="pc-tagline">The complete transformation for Key Opinion Leaders</div>
+        <div class="pc-was">$697</div>
+        <div class="pc-price"><span class="pc-currency">$</span><span class="pc-amount">347</span></div>
+        <div class="pc-freq">one-time payment</div>
+        <div class="pc-items">
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Everything in Professional</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Complete Brand Identity Kit</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Unlimited Revisions</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>1-on-1 Strategy Call (30 min)</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Custom Contract Templates</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>Day-to-Day Creator Guide</div>
+          <div class="pci"><div class="pci-check"><svg viewBox="0 0 9 9"><polyline points="1.5,4.5 3.5,6.5 7.5,2.5"/></svg></div>VIP Support + Quarterly Check-in</div>
+        </div>
+        <a href="/apply?plan=elite" class="btn btn-lg btn-dark w-full">Go Elite →</a>
+        <div class="pc-guarantee" style="margin-top:1rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+          100% satisfaction guarantee
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--sage-bg);border:1px solid var(--sage-b);border-radius:18px;padding:2rem;margin-top:2rem;max-width:600px;margin-left:auto;margin-right:auto;display:flex;align-items:center;gap:1rem">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round" flex-shrink="0"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg>
+      <div style="text-align:left"><div style="font-weight:700;color:var(--sage);font-size:15px;margin-bottom:3px">🛡️ 100% Satisfaction Guarantee</div><div style="font-size:13px;color:var(--text-2);line-height:1.5">If you're not completely satisfied, we'll revise until you are — or give you a full refund within 14 days. No questions asked.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FAQ ═══ -->
+<div class="faq-section">
+  <div class="section-inner center">
+    <div class="eyebrow eyebrow-center">Questions</div>
+    <h2 class="h2">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="faq(this)">I only have a few hundred followers. Is this still for me?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Absolutely. In fact, this is MORE valuable for smaller creators. Brands don't just look at follower count — they look at engagement, niche clarity, and professionalism. We've seen creators with 3,000 followers close $500 paid deals because their presentation was flawless. Follower count is one factor — how you present yourself is the other.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="faq(this)">How quickly will I see results?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Your profile goes live within 24 hours of submitting your information. Most creators see brand responses within the first week of sharing their link. Results depend on your niche and outreach activity, but the profile does the heavy lifting — you just need to share it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="faq(this)">What if I'm already getting some brand deals?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Then you're leaving even more money on the table. Creators who already get some deals see the biggest jump because they have proof of concept. A professional profile means you can charge 3–5x more for the same work, negotiate better terms, and stop accepting free products.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="faq(this)">Is this a one-time purchase or a subscription?<div class="faq-icon">+</div></div>
+        <div class="faq-a">One-time payment. No monthly fees. No subscriptions. Ever. You update your numbers and stats as you grow, and the profile stays live permanently. It pays for itself in your first 1–2 brand deals.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="faq(this)">What makes this different from other media kit services?<div class="faq-icon">+</div></div>
+        <div class="faq-a">We're not just designing a pretty page. We're positioning you as a Key Opinion Leader based on 5+ years of running actual influencer campaigns for real brands. We know exactly what brands look for — and we build your profile around that. Plus you get outreach templates, payment protection, and bonus guides that nobody else includes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="faq(this)">Do you offer refunds?<div class="faq-icon">+</div></div>
+        <div class="faq-a">Yes. If you're not completely satisfied with your media kit and resources, we'll revise them until you are — or give you a full refund within 14 days. No questions asked. We're confident in what we deliver.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="cta-closer">
+  <div style="background:var(--char);border-radius:28px;padding:5rem 4rem;max-width:900px;margin:0 auto;position:relative;overflow:hidden;z-index:1">
+    <div style="position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse at center,rgba(196,97,58,.15) 0%,transparent 65%);pointer-events:none"></div>
+
+    <h2 style="font-family:var(--fd);font-size:clamp(30px,5vw,58px);font-weight:700;color:#fff;line-height:1.06;letter-spacing:-.025em;margin-bottom:1.5rem;position:relative;z-index:1;text-align:center">
+      Every Day You Wait =<br>
+      <em style="font-style:italic;color:var(--terra-l)">Money Lost</em>
+    </h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2.5rem 0;position:relative;z-index:1">
+      <div style="background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.15);border-radius:16px;padding:1.75rem">
+        <div style="font-size:11px;font-weight:700;color:rgba(220,38,38,.7);text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem">WITHOUT Branding</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.6);line-height:2">❌ Free products instead of payment<br>❌ Ghosted after promotions<br>❌ DMs ignored by brands<br>❌ No clarity on your worth<br>❌ Competing with everyone for scraps</div>
+      </div>
+      <div style="background:rgba(74,124,89,.08);border:1px solid rgba(74,124,89,.2);border-radius:16px;padding:1.75rem">
+        <div style="font-size:11px;font-weight:700;color:rgba(74,124,89,.8);text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem">WITH Professional Branding</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.6);line-height:2">✅ Paid what you're worth<br>✅ Contracts that protect you<br>✅ Brands respond within hours<br>✅ Clear rates and packages<br>✅ Stand out as a KOL</div>
+      </div>
+    </div>
+
+    <p style="font-size:17px;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 2.5rem;line-height:1.65;text-align:center;position:relative;z-index:1">The influencers making real money aren't more talented than you. They just branded themselves as professionals.</p>
+
+    <div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1">
+      <a href="/apply?plan=professional" class="btn btn-xl btn-terra">Invest In Yourself Today →</a>
+      <a href="#pricing" class="btn btn-xl btn-ghost">See All Plans</a>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,.3);text-align:center;margin-top:1rem;position:relative;z-index:1">One-time investment. Lifetime returns. 100% satisfaction guaranteed.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:0">
+  <a href="/" class="footer-logo">Rising Digitally</a>
+  <p>© 2025 Rising Digitally · Transforming Influencers Into Key Opinion Leaders</p>
+  <div style="display:flex;gap:10px">
+    <a href="/creators" class="btn btn-sm btn-ghost">View Creators</a>
+    <a href="/apply" class="btn btn-sm btn-terra">Get Started →</a>
+  </div>
+</footer>
+
+<script>
+function faq(el) {
+  var item = el.parentElement;
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i) { i.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+// Load real creators from API
+async function loadCreators() {
+  try {
+    var res = await fetch('/api/creators');
+    if (!res.ok) return;
+    var creators = await res.json();
+    if (!creators || creators.length < 2) return;
+    // Grid already shows real hardcoded data matching the DB
+  } catch(e) {}
+}
+
+loadCreators();
+</script>
+</body>
+</html>

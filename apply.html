@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Get Your KOL Profile | Rising Digitally</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.apply-wrap{min-height:100vh;padding-top:66px;display:grid;grid-template-columns:420px 1fr}
+.apply-side{background:var(--char);padding:3rem 2.5rem;position:sticky;top:66px;height:calc(100vh - 66px);overflow-y:auto;display:flex;flex-direction:column}
+.as-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-l);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.as-eyebrow::before{content:'';display:block;width:20px;height:1.5px;background:var(--terra)}
+.as-h1{font-family:var(--fd);font-size:clamp(26px,3.5vw,38px);font-weight:700;line-height:1.1;color:#fff;letter-spacing:-.02em;margin-bottom:1rem}
+.as-h1 em{font-style:italic;color:var(--terra-l)}
+.as-sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:2.5rem}
+.as-benefits{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem}
+.as-benefit{display:flex;align-items:flex-start;gap:12px}
+.as-benefit-dot{width:28px;height:28px;background:rgba(196,97,58,.2);border:1px solid rgba(196,97,58,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.as-benefit-dot svg{width:13px;height:13px;stroke:var(--terra-l);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.as-benefit strong{display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.as-benefit span{font-size:12px;color:rgba(255,255,255,.4);line-height:1.5}
+.as-proof{margin-top:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.25rem;display:flex;align-items:center;gap:12px}
+.as-proof-icon{width:42px;height:42px;background:var(--terra);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.as-proof-icon svg{width:20px;height:20px;fill:#fff}
+.as-proof strong{display:block;font-size:13px;font-weight:600;color:#fff}
+.as-proof span{font-size:11px;color:rgba(255,255,255,.35)}
+
+/* PLAN SELECTOR */
+.plan-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+.plan-opt{position:relative}
+.plan-opt input{position:absolute;opacity:0;width:0;height:0}
+.plan-lbl{display:flex;flex-direction:column;align-items:center;padding:14px 10px;background:#fff;border:1.5px solid var(--border-2);border-radius:14px;cursor:pointer;transition:all var(--t);text-align:center}
+.plan-lbl:hover{border-color:var(--border-3)}
+.plan-opt input:checked + .plan-lbl{border-color:var(--terra);background:var(--terra-bg)}
+.plan-tier{font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.plan-price{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--char)}
+.plan-was{font-size:11px;color:var(--text-3);text-decoration:line-through}
+.plan-opt input:checked + .plan-lbl .plan-tier{color:var(--terra)}
+.plan-opt input:checked + .plan-lbl .plan-price{color:var(--terra)}
+.plan-badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:100px;white-space:nowrap}
+
+/* STAT ROWS */
+.stat-block{background:var(--cream-2);border:1px solid var(--border-2);border-radius:12px;padding:1rem;margin-bottom:.75rem}
+.stat-block-label{font-size:11px;font-weight:700;color:var(--terra);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.stat-row-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat-row-inputs .form-input{font-size:13px;padding:9px 12px}
+
+/* IMAGE ROWS */
+.img-url-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.img-url-row{display:flex;align-items:center;gap:8px}
+.img-url-row .form-input{flex:1}
+.img-prev{width:36px;height:36px;border-radius:8px;background:var(--cream-2);border:1px solid var(--border-2);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.img-prev img{width:100%;height:100%;object-fit:cover;display:none}
+.btn-rm{width:32px;height:32px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);border-radius:8px;color:#dc2626;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t)}
+.btn-rm:hover{background:rgba(220,38,38,.15)}
+.btn-rm svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+
+/* COLLAB */
+.collab-grid{display:flex;flex-wrap:wrap;gap:7px}
+.collab-opt{position:relative}
+.collab-opt input{position:absolute;opacity:0;width:0;height:0}
+.collab-lbl{display:inline-flex;align-items:center;background:#fff;border:1.5px solid var(--border-2);border-radius:100px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--text-2);cursor:pointer;transition:all var(--t)}
+.collab-lbl:hover{border-color:var(--border-3);color:var(--char)}
+.collab-opt input:checked + .collab-lbl{border-color:var(--terra);background:var(--terra-bg);color:var(--terra)}
+
+.apply-main{padding:3.5rem 3rem;overflow-y:auto;background:var(--cream)}
+.form-page{max-width:600px}
+.fsec{margin-bottom:2.25rem}
+.fsec-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
+.fsec-title::after{content:'';flex:1;height:1px;background:var(--border-2)}
+.submit-block{padding:2rem 0;border-top:1px solid var(--border-2);margin-top:1rem}
+.submit-note{font-size:13px;color:var(--text-3);margin-bottom:1.25rem;line-height:1.6}
+
+.profile-preview-wrap{display:none;margin-top:8px}
+.profile-preview-wrap img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--border-2)}
+
+.success-state{display:none;text-align:center;padding:5rem 2rem}
+.success-state.show{display:block}
+.success-icon{width:80px;height:80px;background:var(--sage-bg);border:2px solid var(--sage-b);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 2rem}
+.success-icon svg{width:36px;height:36px;stroke:var(--sage);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.success-h2{font-family:var(--fd);font-size:36px;font-weight:700;color:var(--char);margin-bottom:1rem}
+.success-sub{font-size:15px;color:var(--text-2);max-width:400px;margin:0 auto 2.5rem;line-height:1.65}
+
+@media(max-width:860px){.apply-wrap{grid-template-columns:1fr}.apply-side{position:static;height:auto}.apply-main{padding:2rem 1.5rem}.stat-row-inputs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="/" class="nav-logo"><div class="nav-dot"></div>Rising Digitally</a>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/creators">Creators</a></li></ul>
+  <div class="nav-right"><a href="/" class="btn btn-sm btn-ghost">← Back</a></div>
+</nav>
+
+<div class="apply-wrap">
+  <div class="apply-side">
+    <div class="as-eyebrow">KOL Profile Application</div>
+    <h1 class="as-h1">Your Profile.<br>Live in <em>24 Hours.</em></h1>
+    <p class="as-sub">Fill this out once. We build everything. You get one link that closes brand deals.</p>
+    <div class="as-benefits">
+      <div class="as-benefit"><div class="as-benefit-dot"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg></div><div><strong>KOL Certificate & Verification</strong><span>A trust signal that tells brands you're the real deal.</span></div></div>
+      <div class="as-benefit"><div class="as-benefit-dot"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><strong>Brand-Facing Bio Written For You</strong><span>Answers the question every brand asks: "Why should we pay you?"</span></div></div>
+      <div class="as-benefit"><div class="as-benefit-dot"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div><strong>Content Gallery That Sells</strong><span>Your best work, shown beautifully. No "please send examples" ever again.</span></div></div>
+      <div class="as-benefit"><div class="as-benefit-dot"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/></svg></div><div><strong>Permanent Link — No Monthly Fees</strong><span>Drop it in your bio, emails, pitches. Works forever.</span></div></div>
+    </div>
+    <div class="as-proof">
+      <div class="as-proof-icon"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg></div>
+      <div><strong>2,000+ Creators Transformed</strong><span>Built by people who understand influencer marketing</span></div>
+    </div>
+  </div>
+
+  <div class="apply-main">
+    <div class="form-page" id="form-page">
+      <div class="alert alert-error" id="form-error"></div>
+      <form id="apply-form" novalidate>
+
+        <!-- PLAN SELECT -->
+        <div class="fsec">
+          <div class="fsec-title">Choose Your Plan</div>
+          <div class="plan-selector">
+            <div class="plan-opt">
+              <input type="radio" name="plan" id="plan-starter" value="starter">
+              <label class="plan-lbl" for="plan-starter">
+                <span class="plan-tier">Starter</span>
+                <span class="plan-price">$97</span>
+                <span class="plan-was">$197</span>
+              </label>
+            </div>
+            <div class="plan-opt">
+              <div class="plan-badge">POPULAR</div>
+              <input type="radio" name="plan" id="plan-pro" value="professional" checked>
+              <label class="plan-lbl" for="plan-pro">
+                <span class="plan-tier">Professional</span>
+                <span class="plan-price">$197</span>
+                <span class="plan-was">$397</span>
+              </label>
+            </div>
+            <div class="plan-opt">
+              <input type="radio" name="plan" id="plan-elite" value="elite">
+              <label class="plan-lbl" for="plan-elite">
+                <span class="plan-tier">Elite</span>
+                <span class="plan-price">$347</span>
+                <span class="plan-was">$697</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- BASIC INFO -->
+        <div class="fsec">
+          <div class="fsec-title">Basic Information</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Full Name <em>*</em></label><input class="form-input" type="text" id="name" placeholder="Your real name" required></div>
+            <div class="form-group"><label class="form-label">Username <em>*</em></label><input class="form-input" type="text" id="username" placeholder="yourhandle" required><div class="form-hint">Becomes your URL: /creator/yourname</div></div>
+          </div>
+          <div class="form-group"><label class="form-label">Creator Niche <em>*</em></label><input class="form-input" type="text" id="niche" placeholder="e.g. Lifestyle & Wellness, Fitness, Fashion, Tech…" required></div>
+          <div class="form-group"><label class="form-label">Location</label><input class="form-input" type="text" id="location" placeholder="City, Country"></div>
+          <div class="form-group"><label class="form-label">Your Brand Pitch <em>*</em></label><textarea class="form-textarea" id="bio" rows="4" placeholder="Write as if pitching directly to a brand. What value do you bring? What's your content style? What makes you different from every other creator in your niche?" required style="min-height:120px"></textarea><div class="form-hint">We'll refine and position this for you. Just give us the raw version.</div></div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="fsec">
+          <div class="fsec-title">Contact & Socials</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Email <em>*</em></label><input class="form-input" type="email" id="email" placeholder="you@email.com" required></div>
+            <div class="form-group"><label class="form-label">WhatsApp / Phone</label><input class="form-input" type="tel" id="phone" placeholder="+1 555 000 0000"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Instagram</label><input class="form-input" type="text" id="instagram" placeholder="@yourhandle"></div>
+            <div class="form-group"><label class="form-label">TikTok</label><input class="form-input" type="text" id="tiktok" placeholder="@yourhandle"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">YouTube</label><input class="form-input" type="text" id="youtube" placeholder="Channel name or URL"></div>
+            <div class="form-group"><label class="form-label">Website</label><input class="form-input" type="url" id="website" placeholder="https://yoursite.com"></div>
+          </div>
+        </div>
+
+        <!-- PROFILE PHOTO -->
+        <div class="fsec">
+          <div class="fsec-title">Profile Photo</div>
+          <div class="form-group"><label class="form-label">Profile Image URL <em>*</em></label><input class="form-input" type="url" id="profile_image" placeholder="https://..." required><div class="form-hint">Upload to imgbb.com (free) → copy Direct link. Do NOT use Instagram or TikTok links — they block external loading.</div></div>
+          <div class="profile-preview-wrap" id="profile-preview-wrap"><img id="profile-preview-img" alt="Preview"></div>
+        </div>
+
+        <!-- STATS -->
+        <div class="fsec">
+          <div class="fsec-title">Audience Stats</div>
+          <div class="stat-block"><div class="stat-block-label">Instagram</div><div class="stat-row-inputs"><input class="form-input" name="ig_f" placeholder="Followers (48K)"><input class="form-input" name="ig_e" placeholder="Eng. Rate (6.8%)"><input class="form-input" name="ig_a" placeholder="Avg. Likes (3.1K)"></div></div>
+          <div class="stat-block"><div class="stat-block-label">TikTok</div><div class="stat-row-inputs"><input class="form-input" name="tt_f" placeholder="Followers"><input class="form-input" name="tt_e" placeholder="Eng. Rate"><input class="form-input" name="tt_a" placeholder="Avg. Views"></div></div>
+          <div class="stat-block"><div class="stat-block-label">YouTube</div><div class="stat-row-inputs"><input class="form-input" name="yt_f" placeholder="Subscribers"><input class="form-input" name="yt_e" placeholder="Eng. Rate"><input class="form-input" name="yt_a" placeholder="Avg. Views"></div></div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="fsec">
+          <div class="fsec-title">Content Gallery Images</div>
+          <p class="form-hint" style="margin-bottom:1rem">Paste direct image URLs from imgbb.com or Cloudinary. NOT Instagram/TikTok links — they will not load.</p>
+          <div class="img-url-list" id="img-url-list"></div>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="addImgRow()">+ Add Image URL</button>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="fsec">
+          <div class="fsec-title">Featured Video</div>
+          <div class="form-group"><label class="form-label">YouTube Embed URL</label><input class="form-input" type="url" id="video_url" placeholder="https://www.youtube.com/embed/VIDEO_ID"><div class="form-hint">Use format: youtube.com/embed/VIDEO_ID (not the regular watch URL)</div></div>
+        </div>
+
+        <!-- COLLAB -->
+        <div class="fsec">
+          <div class="fsec-title">Open To</div>
+          <div class="collab-grid">
+            <div class="collab-opt"><input type="checkbox" id="c1" value="Sponsored Posts"><label class="collab-lbl" for="c1">Sponsored Posts</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c2" value="Product Reviews"><label class="collab-lbl" for="c2">Product Reviews</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c3" value="Brand Ambassadorship"><label class="collab-lbl" for="c3">Brand Ambassadorship</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c4" value="UGC Content"><label class="collab-lbl" for="c4">UGC Content</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c5" value="Affiliate Marketing"><label class="collab-lbl" for="c5">Affiliate Marketing</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c6" value="Events & Activations"><label class="collab-lbl" for="c6">Events & Activations</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c7" value="Dedicated Videos"><label class="collab-lbl" for="c7">Dedicated Videos</label></div>
+            <div class="collab-opt"><input type="checkbox" id="c8" value="Gifted Collaborations"><label class="collab-lbl" for="c8">Gifted Collaborations</label></div>
+          </div>
+        </div>
+
+        <div class="submit-block">
+          <p class="submit-note">By submitting you confirm all information is accurate. We review and publish your KOL profile within 24 hours. 14-day satisfaction guarantee.</p>
+          <button type="submit" class="btn btn-xl btn-terra w-full" id="submit-btn">
+            <span class="btn-label">Submit My Application →</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="success-state" id="success-state">
+      <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,7"/></svg></div>
+      <h2 class="success-h2">You're In.</h2>
+      <p class="success-sub">We've received your application. Your KOL profile will be live within 24 hours. We'll email you the link when it's ready.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="/" class="btn btn-lg btn-terra">Back to Home</a>
+        <a href="/creators" class="btn btn-lg btn-outline">See Other Creators</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var imgCount = 0;
+
+function addImgRow(val) {
+  val = val || '';
+  imgCount++;
+  var id = 'ir-' + imgCount;
+  var list = document.getElementById('img-url-list');
+  var row = document.createElement('div');
+  row.className = 'img-url-row'; row.id = id;
+  row.innerHTML = '<div class="img-prev" id="pr-'+id+'"><img id="pi-'+id+'" alt=""><span>🖼</span></div>' +
+    '<input class="form-input" type="url" name="images[]" placeholder="https://i.ibb.co/..." value="'+val+'" oninput="previewImg(this,\''+id+'\')">' +
+    '<button type="button" class="btn-rm" onclick="document.getElementById(\''+id+'\').remove()"><svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+  list.appendChild(row);
+  if (val) previewImg(row.querySelector('input'), id);
+}
+
+function previewImg(input, id) {
+  var url = input.value.trim();
+  var wrap = document.getElementById('pr-'+id);
+  var img = document.getElementById('pi-'+id);
+  var icon = wrap.querySelector('span');
+  if (!url) { img.style.display='none'; icon.style.display='block'; return; }
+  img.onload = function(){ img.style.display='block'; icon.style.display='none'; };
+  img.onerror = function(){ img.style.display='none'; icon.style.display='block'; };
+  img.src = url;
+}
+
+addImgRow(); addImgRow(); addImgRow();
+
+document.getElementById('username').addEventListener('input', function() { this.value = this.value.toLowerCase().replace(/[^a-z0-9_-]/g,''); });
+
+document.getElementById('profile_image').addEventListener('input', function() {
+  var url = this.value.trim();
+  var wrap = document.getElementById('profile-preview-wrap');
+  var img = document.getElementById('profile-preview-img');
+  if (!url) { wrap.style.display='none'; return; }
+  img.onload = function(){ wrap.style.display='block'; };
+  img.onerror = function(){ wrap.style.display='none'; };
+  img.src = url;
+});
+
+// Read plan from URL
+var urlParams = new URLSearchParams(window.location.search);
+var planParam = urlParams.get('plan');
+if (planParam) {
+  var radio = document.getElementById('plan-' + planParam);
+  if (radio) radio.checked = true;
+}
+
+document.getElementById('apply-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var errEl = document.getElementById('form-error');
+  errEl.classList.remove('show');
+  var name = document.getElementById('name').value.trim();
+  var username = document.getElementById('username').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var bio = document.getElementById('bio').value.trim();
+  if (!name || !username || !email || !bio) { errEl.textContent='Please fill in all required fields.'; errEl.classList.add('show'); errEl.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if (!/^[a-zA-Z0-9_-]+$/.test(username)) { errEl.textContent='Username: letters, numbers, _ and - only.'; errEl.classList.add('show'); return; }
+  var btn = document.getElementById('submit-btn');
+  btn.classList.add('loading'); btn.disabled = true;
+  var stats = [];
+  var ps = [{name:'Instagram',f:'ig_f',e:'ig_e',a:'ig_a'},{name:'TikTok',f:'tt_f',e:'tt_e',a:'tt_a'},{name:'YouTube',f:'yt_f',e:'yt_e',a:'yt_a'}];
+  ps.forEach(function(p) {
+    var f = document.querySelector('[name="'+p.f+'"]') ? document.querySelector('[name="'+p.f+'"]').value.trim() : '';
+    var eng = document.querySelector('[name="'+p.e+'"]') ? document.querySelector('[name="'+p.e+'"]').value.trim() : '';
+    var avg = document.querySelector('[name="'+p.a+'"]') ? document.querySelector('[name="'+p.a+'"]').value.trim() : '';
+    if (f || eng) stats.push({platform:p.name,followers:f,engagementRate:eng,avgLikes:avg});
+  });
+  var images = Array.from(document.querySelectorAll('input[name="images[]"]')).map(function(i){return i.value.trim();}).filter(Boolean);
+  var collabTypes = Array.from(document.querySelectorAll('.collab-opt input:checked')).map(function(i){return i.value;});
+  var selectedPlan = document.querySelector('input[name="plan"]:checked');
+  var payload = {
+    name:name, username:username, bio:bio, email:email,
+    phone:document.getElementById('phone').value.trim(),
+    niche:document.getElementById('niche').value.trim(),
+    location:document.getElementById('location').value.trim(),
+    profile_image:document.getElementById('profile_image').value.trim(),
+    video_url:document.getElementById('video_url').value.trim(),
+    instagram:document.getElementById('instagram').value.trim().replace('@',''),
+    tiktok:document.getElementById('tiktok').value.trim().replace('@',''),
+    youtube:document.getElementById('youtube').value.trim(),
+    website:document.getElementById('website').value.trim(),
+    stats:stats, images:images, collab_types:collabTypes,
+    plan: selectedPlan ? selectedPlan.value : 'professional'
+  };
+  try {
+    var res = await fetch('/api/apply', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    var data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Submission failed');
+    document.getElementById('form-page').style.display = 'none';
+    document.getElementById('success-state').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.add('show');
+    errEl.scrollIntoView({behavior:'smooth',block:'center'});
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

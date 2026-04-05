@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — CreatorKit</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.admin-shell{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px);margin-top:64px}
+.admin-side{background:var(--cream-100);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.admin-side-lbl{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);padding:0 1.25rem;margin-bottom:0.5rem;display:block}
+.admin-side-section{padding:0 0.75rem 1.25rem;margin-bottom:0.5rem}
+.anav{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--r-md);font-size:14px;font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all var(--t);text-decoration:none;background:none;border:none;width:100%;text-align:left;font-family:var(--font-body)}
+.anav:hover{background:var(--cream-200);color:var(--charcoal)}
+.anav.active{background:var(--terra-bg);color:var(--terra);border:1px solid var(--terra-border)}
+.anav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.anav-badge{margin-left:auto;background:var(--cream-300);color:var(--text-muted);font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px}
+.anav.active .anav-badge{background:var(--terra-bg);color:var(--terra)}
+.admin-main{padding:2.25rem 2.5rem;overflow-y:auto;background:var(--cream-50)}
+.apanel{display:none}
+.apanel.active{display:block}
+.admin-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.admin-hdr-title{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--charcoal);letter-spacing:-0.02em}
+.admin-hdr-sub{font-size:13px;color:var(--text-muted);margin-top:4px}
+.astat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:2rem}
+.astat{background:white;border:1px solid var(--border-md);border-radius:var(--r-lg);padding:1.5rem;box-shadow:var(--shadow-sm)}
+.astat-lbl{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:8px}
+.astat-val{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--charcoal);display:block;line-height:1}
+.astat-val.terra{color:var(--terra)}
+.table-wrap{background:white;border:1px solid var(--border-md);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-toolbar{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tsearch{flex:1;min-width:200px;position:relative}
+.tsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--text-muted);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.tsearch input{width:100%;background:var(--cream-50);border:1.5px solid var(--border-md);border-radius:var(--r-md);color:var(--charcoal);font-family:var(--font-body);font-size:14px;padding:9px 14px 9px 36px;outline:none;transition:border-color var(--t)}
+.tsearch input:focus{border-color:var(--terra)}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--cream-100);text-align:left;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);padding:11px 16px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background var(--t)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--cream-50)}
+tbody td{padding:13px 16px;font-size:13px;color:var(--text-secondary);vertical-align:middle}
+.td-cr{display:flex;align-items:center;gap:10px}
+.td-av{width:36px;height:36px;border-radius:50%;background:var(--cream-200);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--charcoal-3);overflow:hidden;flex-shrink:0}
+.td-av img{width:100%;height:100%;object-fit:cover}
+.td-name{font-weight:700;color:var(--charcoal);font-size:14px}
+.td-handle{font-size:11px;color:var(--text-muted)}
+.td-actions{display:flex;gap:5px;align-items:center}
+.table-state{text-align:center;padding:3.5rem 2rem;color:var(--text-muted);font-size:14px}
+.aform-block{background:white;border:1px solid var(--border-md);border-radius:var(--r-xl);padding:2rem;margin-bottom:1.5rem;box-shadow:var(--shadow-sm)}
+.aform-lbl{font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--terra);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.aform-lbl::after{content:'';flex:1;height:1px;background:var(--border-md)}
+.aform-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.modal-warn-icon{width:60px;height:60px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.modal-warn-icon svg{width:26px;height:26px;stroke:#dc2626;fill:none;stroke-width:2;stroke-linecap:round}
+.modal-warn-title{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--charcoal);margin-bottom:0.6rem}
+.modal-warn-desc{font-size:14px;color:var(--text-secondary);line-height:1.6}
+@media(max-width:860px){.admin-shell{grid-template-columns:1fr}.admin-side{position:static;height:auto;display:flex;flex-direction:row;overflow-x:auto;padding:0.75rem;gap:5px;border-right:none;border-bottom:1px solid var(--border)}.admin-side-section{padding:0;margin:0;display:flex;gap:5px}.admin-side-lbl{display:none}.anav{white-space:nowrap}.admin-main{padding:1.5rem}.aform-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="ck-nav">
+  <a href="/" class="ck-logo"><div class="ck-logo-dot"></div>CreatorKit</a>
+  <div style="display:flex;align-items:center;gap:8px;"><span class="badge badge-terra">Admin</span></div>
+  <div class="ck-nav-right"><a href="/" class="btn btn-sm btn-ghost">View Site →</a></div>
+</nav>
+
+<div class="admin-shell">
+  <div class="admin-side">
+    <div class="admin-side-section">
+      <span class="admin-side-lbl">Manage</span>
+      <button class="anav active" onclick="showP('creators')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Creators
+        <span class="anav-badge" id="nav-count">0</span>
+      </button>
+      <button class="anav" onclick="showP('add')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Add Creator
+      </button>
+    </div>
+    <div class="admin-side-section">
+      <span class="admin-side-lbl">Pages</span>
+      <a href="/" class="anav"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Homepage</a>
+      <a href="/creators" class="anav" target="_blank"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Directory</a>
+      <a href="/apply" class="anav" target="_blank"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Apply Page</a>
+    </div>
+  </div>
+
+  <div class="admin-main">
+
+    <!-- CREATORS PANEL -->
+    <div class="apanel active" id="panel-creators">
+      <div class="admin-hdr">
+        <div><div class="admin-hdr-title">Verified Creators</div><div class="admin-hdr-sub">Manage all creator profiles</div></div>
+        <button class="btn btn-md btn-terra" onclick="showP('add'); resetForm();">+ Add Creator</button>
+      </div>
+      <div class="astat-row">
+        <div class="astat"><span class="astat-lbl">Total</span><span class="astat-val terra" id="st-total">—</span></div>
+        <div class="astat"><span class="astat-lbl">This Month</span><span class="astat-val" id="st-new">—</span></div>
+        <div class="astat"><span class="astat-lbl">Featured</span><span class="astat-val" id="st-featured">—</span></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-toolbar">
+          <div class="tsearch">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="search-input" placeholder="Search creators…" oninput="filterTable()">
+          </div>
+          <button class="btn btn-sm btn-ghost" onclick="loadCreators()">Refresh</button>
+        </div>
+        <div class="table-state" id="tbl-loading">Loading creators…</div>
+        <table id="creators-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Creator</th>
+              <th>Niche</th>
+              <th>Email</th>
+              <th>Added</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+        <div class="table-state" id="tbl-empty" style="display:none;">
+          <p style="margin-bottom:1rem;">No creators yet.</p>
+          <button class="btn btn-sm btn-terra" onclick="showP('add'); resetForm();">Add first creator →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT PANEL -->
+    <div class="apanel" id="panel-add">
+      <div class="admin-hdr">
+        <div>
+          <div class="admin-hdr-title" id="add-panel-title">Add Creator</div>
+          <div class="admin-hdr-sub">Publish a verified creator profile</div>
+        </div>
+        <button class="btn btn-md btn-ghost" onclick="showP('creators')">← Back</button>
+      </div>
+
+      <div class="alert alert-success" id="add-success"></div>
+      <div class="alert alert-error" id="add-error"></div>
+
+      <form id="add-form" onsubmit="saveCreator(event)">
+        <input type="hidden" id="orig-username">
+
+        <div class="aform-block">
+          <div class="aform-lbl">Basic Info</div>
+          <div class="aform-grid">
+            <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" type="text" id="a-name" required placeholder="Creator's name"></div>
+            <div class="form-group"><label class="form-label">Username *</label><input class="form-input" type="text" id="a-username" required placeholder="url-handle" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_-]/g,'')"></div>
+          </div>
+          <div class="aform-grid">
+            <div class="form-group"><label class="form-label">Niche</label><input class="form-input" type="text" id="a-niche" placeholder="Lifestyle, Fitness…"></div>
+            <div class="form-group"><label class="form-label">Location</label><input class="form-input" type="text" id="a-location" placeholder="City, Country"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Bio / Brand Pitch</label><textarea class="form-textarea" id="a-bio" rows="3" placeholder="Brand-focused pitch…"></textarea></div>
+        </div>
+
+        <div class="aform-block">
+          <div class="aform-lbl">Contact & Socials</div>
+          <div class="aform-grid">
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="a-email" placeholder="creator@email.com"></div>
+            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" type="tel" id="a-phone"></div>
+          </div>
+          <div class="aform-grid">
+            <div class="form-group"><label class="form-label">Instagram</label><input class="form-input" type="text" id="a-instagram" placeholder="handle only, no @"></div>
+            <div class="form-group"><label class="form-label">TikTok</label><input class="form-input" type="text" id="a-tiktok" placeholder="handle only, no @"></div>
+          </div>
+          <div class="aform-grid">
+            <div class="form-group"><label class="form-label">YouTube</label><input class="form-input" type="text" id="a-youtube"></div>
+            <div class="form-group"><label class="form-label">Website</label><input class="form-input" type="url" id="a-website" placeholder="https://..."></div>
+          </div>
+        </div>
+
+        <div class="aform-block">
+          <div class="aform-lbl">Images & Media</div>
+          <div class="aform-grid">
+            <div class="form-group">
+              <label class="form-label">Profile Image URL</label>
+              <input class="form-input" type="url" id="a-profile-img" placeholder="https://... (use imgbb.com or Cloudinary)">
+              <div class="form-hint">Upload photo to imgbb.com → copy Direct link</div>
+            </div>
+            <div class="form-group"><label class="form-label">Cover Image URL</label><input class="form-input" type="url" id="a-cover-img" placeholder="https://... (optional)"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Video Embed URL</label><input class="form-input" type="url" id="a-video" placeholder="https://www.youtube.com/embed/VIDEO_ID"></div>
+          <div class="form-group">
+            <label class="form-label">Gallery Images — one URL per line</label>
+            <textarea class="form-textarea" id="a-images" rows="5" placeholder="https://i.ibb.co/abc123/photo1.jpg&#10;https://i.ibb.co/xyz456/photo2.jpg&#10;Use imgbb.com or Cloudinary — NOT Instagram links"></textarea>
+            <div class="form-hint">Upload images to imgbb.com (free), copy the Direct link for each one</div>
+          </div>
+        </div>
+
+        <div class="aform-block">
+          <div class="aform-lbl">Audience Stats</div>
+          <div class="form-hint" style="margin-bottom:1rem;">Enter as JSON array. Example below — copy it, edit the numbers.</div>
+          <div class="form-group">
+            <textarea class="form-textarea" id="a-stats" rows="7" placeholder='[
+  {
+    "platform": "Instagram",
+    "followers": "48K",
+    "engagementRate": "6.4%",
+    "avgLikes": "3.1K"
+  },
+  {
+    "platform": "TikTok",
+    "followers": "22K",
+    "engagementRate": "8.2%"
+  }
+]'></textarea>
+            <div class="form-hint">Must be valid JSON. Leave blank if no stats.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Collaboration Types — comma separated</label>
+            <input class="form-input" type="text" id="a-collab" placeholder="Sponsored Posts, UGC Content, Brand Ambassadorship, Product Reviews">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap;padding-top:0.5rem;">
+          <button type="button" class="btn btn-lg btn-ghost" onclick="resetForm()">Clear Form</button>
+          <button type="submit" class="btn btn-lg btn-terra" id="save-btn">
+            <span class="btn-label">Save Creator</span>
+            <div class="spinner"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-bg" id="del-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">Delete Creator</div>
+      <button class="modal-x" onclick="closeModal('del-modal')">
+        <svg viewBox="0 0 24 24" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-warn-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="modal-warn-title">Are you sure?</div>
+      <p class="modal-warn-desc" id="del-desc">This will permanently delete the creator profile.</p>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-md btn-ghost" onclick="closeModal('del-modal')">Cancel</button>
+      <button class="btn btn-md btn-danger" id="del-confirm">
+        <span class="btn-label">Yes, Delete</span>
+        <div class="spinner"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Store creators in memory so edit works without JSON parsing issues
+var allCreators = [];
+var pendingDelete = null;
+
+function showP(name) {
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.anav').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.anav').forEach(function(b){
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf("showP('" + name + "')") !== -1) {
+      b.classList.add('active');
+    }
+  });
+}
+
+async function loadCreators() {
+  document.getElementById('tbl-loading').style.display = 'block';
+  document.getElementById('creators-table').style.display = 'none';
+  document.getElementById('tbl-empty').style.display = 'none';
+
+  try {
+    var res = await fetch('/api/creators');
+    if (!res.ok) throw new Error('API error ' + res.status);
+    allCreators = await res.json();
+
+    var n = allCreators.length;
+    document.getElementById('st-total').textContent = n;
+    document.getElementById('st-featured').textContent = n;
+    document.getElementById('nav-count').textContent = n;
+
+    var now = new Date();
+    var thisMonth = allCreators.filter(function(c) {
+      if (!c.created_at) return false;
+      var d = new Date(c.created_at);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    }).length;
+    document.getElementById('st-new').textContent = thisMonth;
+
+    renderTable(allCreators);
+  } catch(err) {
+    document.getElementById('tbl-loading').style.display = 'none';
+    document.getElementById('tbl-empty').style.display = 'block';
+    document.getElementById('tbl-empty').innerHTML = '<p style="color:#dc2626;margin-bottom:1rem;">Failed to load: ' + err.message + '</p><button class="btn btn-sm btn-ghost" onclick="loadCreators()">Try Again</button>';
+  }
+}
+
+function renderTable(creators) {
+  document.getElementById('tbl-loading').style.display = 'none';
+  if (!creators || !creators.length) {
+    document.getElementById('creators-table').style.display = 'none';
+    document.getElementById('tbl-empty').style.display = 'block';
+    return;
+  }
+  document.getElementById('creators-table').style.display = 'table';
+  document.getElementById('tbl-empty').style.display = 'none';
+
+  var rows = creators.map(function(c, index) {
+    var initials = (c.name || 'C').split(' ').map(function(n){ return n.charAt(0); }).join('').slice(0,2).toUpperCase();
+    var date = c.created_at ? new Date(c.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'}) : '—';
+    return '<tr>' +
+      '<td><div class="td-cr">' +
+        '<div class="td-av">' + (c.profile_image ? '<img src="' + c.profile_image + '" onerror="this.parentElement.textContent=\'' + initials + '\'" alt="">' : initials) + '</div>' +
+        '<div><div class="td-name">' + (c.name || '—') + '</div><div class="td-handle">@' + (c.username || '') + '</div></div>' +
+      '</div></td>' +
+      '<td>' + (c.niche || '—') + '</td>' +
+      '<td>' + (c.email || '—') + '</td>' +
+      '<td>' + date + '</td>' +
+      '<td><div class="td-actions">' +
+        '<a href="/creator/' + c.username + '" target="_blank" class="btn btn-xs btn-ghost">View</a>' +
+        '<button class="btn btn-xs btn-ghost" onclick="loadEditByIndex(' + index + ')">Edit</button>' +
+        '<button class="btn btn-xs btn-danger" onclick="confirmDel(\'' + c.username + '\',\'' + (c.name || '').replace(/'/g, "\\'") + '\')">Delete</button>' +
+      '</div></td>' +
+    '</tr>';
+  }).join('');
+
+  document.getElementById('tbl-body').innerHTML = rows;
+}
+
+function filterTable() {
+  var q = document.getElementById('search-input').value.toLowerCase();
+  var filtered = allCreators.filter(function(c) {
+    return (c.name||'').toLowerCase().indexOf(q) !== -1 ||
+           (c.username||'').toLowerCase().indexOf(q) !== -1 ||
+           (c.niche||'').toLowerCase().indexOf(q) !== -1;
+  });
+  renderTable(filtered);
+}
+
+// FIXED: Use index to access creator from memory, not JSON parsing
+function loadEditByIndex(index) {
+  var c = allCreators[index];
+  if (!c) { alert('Creator not found. Please refresh.'); return; }
+
+  showP('add');
+  document.getElementById('add-panel-title').textContent = 'Edit: ' + (c.name || '');
+  document.getElementById('orig-username').value = c.username || '';
+
+  document.getElementById('a-name').value = c.name || '';
+  document.getElementById('a-username').value = c.username || '';
+  document.getElementById('a-niche').value = c.niche || '';
+  document.getElementById('a-location').value = c.location || '';
+  document.getElementById('a-bio').value = c.bio || '';
+  document.getElementById('a-email').value = c.email || '';
+  document.getElementById('a-phone').value = c.phone || '';
+  document.getElementById('a-instagram').value = c.instagram || '';
+  document.getElementById('a-tiktok').value = c.tiktok || '';
+  document.getElementById('a-youtube').value = c.youtube || '';
+  document.getElementById('a-website').value = c.website || '';
+  document.getElementById('a-profile-img').value = c.profile_image || '';
+  document.getElementById('a-cover-img').value = c.cover_image || '';
+  document.getElementById('a-video').value = c.video_url || '';
+
+  // Images
+  var imgs = c.images || [];
+  document.getElementById('a-images').value = Array.isArray(imgs) ? imgs.join('\n') : '';
+
+  // Stats
+  var stats = c.stats || [];
+  if (Array.isArray(stats) && stats.length > 0) {
+    document.getElementById('a-stats').value = JSON.stringify(stats, null, 2);
+  } else {
+    document.getElementById('a-stats').value = '';
+  }
+
+  // Collab types
+  var ct = c.collab_types || [];
+  document.getElementById('a-collab').value = Array.isArray(ct) ? ct.join(', ') : '';
+
+  document.getElementById('add-success').classList.remove('show');
+  document.getElementById('add-error').classList.remove('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function resetForm() {
+  document.getElementById('add-form').reset();
+  document.getElementById('orig-username').value = '';
+  document.getElementById('add-panel-title').textContent = 'Add Creator';
+  document.getElementById('add-success').classList.remove('show');
+  document.getElementById('add-error').classList.remove('show');
+}
+
+async function saveCreator(e) {
+  e.preventDefault();
+  var btn = document.getElementById('save-btn');
+  btn.classList.add('loading'); btn.disabled = true;
+  var errEl = document.getElementById('add-error');
+  var sucEl = document.getElementById('add-success');
+  errEl.classList.remove('show'); sucEl.classList.remove('show');
+
+  // Parse stats safely
+  var stats = [];
+  var statsRaw = document.getElementById('a-stats').value.trim();
+  if (statsRaw) {
+    try {
+      stats = JSON.parse(statsRaw);
+      if (!Array.isArray(stats)) { stats = []; }
+    } catch(err) {
+      errEl.textContent = 'Stats JSON is invalid. Check the format — make sure it starts with [ and ends with ]';
+      errEl.classList.add('show');
+      btn.classList.remove('loading'); btn.disabled = false;
+      return;
+    }
+  }
+
+  // Parse images
+  var imagesRaw = document.getElementById('a-images').value.trim();
+  var images = imagesRaw ? imagesRaw.split('\n').map(function(l){ return l.trim(); }).filter(Boolean) : [];
+
+  // Parse collab types
+  var collabRaw = document.getElementById('a-collab').value.trim();
+  var collabTypes = collabRaw ? collabRaw.split(',').map(function(t){ return t.trim(); }).filter(Boolean) : [];
+
+  var origUsername = document.getElementById('orig-username').value;
+
+  var payload = {
+    name: document.getElementById('a-name').value.trim(),
+    username: document.getElementById('a-username').value.trim(),
+    bio: document.getElementById('a-bio').value.trim(),
+    email: document.getElementById('a-email').value.trim(),
+    phone: document.getElementById('a-phone').value.trim(),
+    niche: document.getElementById('a-niche').value.trim(),
+    location: document.getElementById('a-location').value.trim(),
+    profile_image: document.getElementById('a-profile-img').value.trim(),
+    cover_image: document.getElementById('a-cover-img').value.trim(),
+    video_url: document.getElementById('a-video').value.trim(),
+    instagram: document.getElementById('a-instagram').value.trim(),
+    tiktok: document.getElementById('a-tiktok').value.trim(),
+    youtube: document.getElementById('a-youtube').value.trim(),
+    website: document.getElementById('a-website').value.trim(),
+    stats: stats,
+    images: images,
+    collab_types: collabTypes
+  };
+
+  if (origUsername) payload.original_username = origUsername;
+
+  try {
+    var res = await fetch('/api/admin/save', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    var data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Save failed');
+
+    sucEl.textContent = (origUsername ? 'Updated' : 'Published') + ' "' + payload.name + '" → /creator/' + payload.username;
+    sucEl.classList.add('show');
+    if (!origUsername) resetForm();
+    document.getElementById('orig-username').value = '';
+    document.getElementById('add-panel-title').textContent = 'Add Creator';
+    loadCreators();
+  } catch(err) {
+    errEl.textContent = err.message;
+    errEl.classList.add('show');
+  }
+
+  btn.classList.remove('loading'); btn.disabled = false;
+}
+
+function confirmDel(username, name) {
+  pendingDelete = username;
+  document.getElementById('del-desc').textContent = 'This will permanently delete "' + name + '" (@' + username + '). Cannot be undone.';
+  document.getElementById('del-modal').classList.add('open');
+}
+
+document.getElementById('del-confirm').addEventListener('click', async function() {
+  if (!pendingDelete) return;
+  this.classList.add('loading'); this.disabled = true;
+  try {
+    var res = await fetch('/api/admin/delete', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username: pendingDelete})
+    });
+    if (!res.ok) throw new Error('Delete failed');
+    closeModal('del-modal');
+    loadCreators();
+  } catch(err) {
+    alert('Delete failed: ' + err.message);
+  }
+  this.classList.remove('loading'); this.disabled = false;
+  pendingDelete = null;
+});
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(function(m){ m.addEventListener('click', function(e){ if(e.target===m) m.classList.remove('open'); }); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.querySelectorAll('.modal-bg').forEach(function(m){ m.classList.remove('open'); }); });
+
+loadCreators();
+</script>
+</body>
+</html>
