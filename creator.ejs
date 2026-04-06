@@ -3,322 +3,778 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><%= creator.name %> — Key Opinion Leader | Rising Digitally</title>
-<meta name="description" content="<%= creator.bio ? creator.bio.substring(0,155) : creator.name + ' — verified KOL profile on Rising Digitally.' %>">
-<link rel="stylesheet" href="/style.css">
+<title><%= creator.name %> — Creator Profile</title>
+<meta name="description" content="<%= creator.bio ? creator.bio.substring(0,155) : creator.name + ' — verified creator profile.' %>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700;1,900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+/* ═══════════════════════════════════════════════
+   CREATOR PROFILE — MAGAZINE EDITORIAL LUXURY
+   Inspired by: Vogue, UGC Canva sites, Personal brands
+   Palette: Warm cream, dusty rose, deep espresso
+═══════════════════════════════════════════════ */
 
-/* ═══ CREATOR PROFILE — FINAL VERSION ═══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
 
-/* HERO — full bleed image */
-.cp-hero{margin-top:66px;position:relative;height:520px;overflow:hidden;background:var(--char)}
-.cp-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:brightness(.5)}
-.cp-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,24,20,.05) 0%,rgba(26,24,20,.3) 50%,rgba(26,24,20,.95) 100%)}
-.cp-hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 5vw 3.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.cp-hero-left{display:flex;align-items:flex-end;gap:1.75rem}
+:root{
+  --cream:#faf6f0;
+  --cream-2:#f2ebe0;
+  --cream-3:#e8ddd0;
+  --rose:#c4877a;
+  --rose-l:#d9a89e;
+  --rose-d:#9a5e54;
+  --espresso:#1c1208;
+  --espresso-2:#2e1f0f;
+  --espresso-3:#3f2d1a;
+  --sand:#b8a99a;
+  --sand-l:#d4c8bc;
+  --text-1:#1c1208;
+  --text-2:#6b5a4e;
+  --text-3:#9e8878;
+  --text-4:#c4b4a8;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'Jost',system-ui,sans-serif;
+}
 
-/* AVATAR */
-.cp-avatar-wrap{position:relative;flex-shrink:0}
-.cp-avatar-ring{position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gold);animation:pulseRing 3s ease-in-out infinite}
-@keyframes pulseRing{0%,100%{opacity:.7}50%{opacity:1;box-shadow:0 0 20px rgba(201,168,76,.4)}}
-.cp-avatar{width:120px;height:120px;border-radius:50%;border:4px solid #fff;object-fit:cover;display:block;background:var(--char-3)}
-.cp-verified-stamp{position:absolute;bottom:2px;right:2px;width:32px;height:32px;background:var(--sage);border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
-.cp-verified-stamp svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+body{
+  font-family:var(--fb);
+  background:var(--cream);
+  color:var(--text-1);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  cursor:default;
+}
 
-.cp-identity{}
-.cp-name{font-family:var(--fd);font-size:clamp(26px,4vw,52px);font-weight:700;color:#fff;line-height:1.05;letter-spacing:-.02em;margin-bottom:6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cp-kol-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.4);color:var(--gold-l);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;white-space:nowrap}
-.cp-sub{font-size:15px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.cp-niche-tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px}
+/* custom cursor for luxury feel */
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23c4877a' opacity='.8'/%3E%3C/svg%3E") 10 10, auto}
 
-/* STATS BAR */
-.cp-stats-bar{background:var(--char-2);display:flex;flex-wrap:wrap}
-.cp-stat{flex:1;min-width:120px;padding:1.75rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.06);transition:background var(--t)}
-.cp-stat:last-child{border-right:none}
-.cp-stat:hover{background:rgba(255,255,255,.04)}
-.cp-stat-val{font-family:var(--fd);font-size:34px;font-weight:700;color:#fff;display:block;line-height:1}
-.cp-stat-lbl{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;display:block;margin-top:5px}
-.cp-stat-platform{font-size:12px;color:var(--terra-l);display:block;margin-top:3px;font-weight:600}
+img{display:block;max-width:100%}
 
-/* PITCH STRIP */
-.cp-pitch-strip{background:#fff;border-bottom:1px solid var(--border);padding:2rem 5vw}
-.cp-pitch-inner{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-.cp-pitch-quote{font-family:var(--fd);font-size:clamp(16px,2vw,21px);font-style:italic;color:var(--char);max-width:640px;line-height:1.5;padding-left:1.25rem;border-left:3px solid var(--terra)}
+/* ═══ MINI NAV ═══ */
+.mnav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;transition:background .3s,backdrop-filter .3s}
+.mnav.scrolled{background:rgba(250,246,240,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(196,135,122,.15)}
+.mnav-logo{font-family:var(--fd);font-size:16px;font-weight:400;color:var(--espresso);text-decoration:none;letter-spacing:.04em}
+.mnav-cta{display:inline-flex;align-items:center;gap:6px;background:var(--rose);color:#fff;font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;border-radius:100px;text-decoration:none;transition:background .2s,transform .2s}
+.mnav-cta:hover{background:var(--rose-d);transform:translateY(-1px)}
+.mnav-back{font-family:var(--fb);font-size:13px;color:var(--text-3);text-decoration:none;display:flex;align-items:center;gap:6px;letter-spacing:.04em}
+.mnav-back:hover{color:var(--text-1)}
 
-/* BODY LAYOUT */
-.cp-body{max-width:1060px;margin:0 auto;padding:3.5rem 5vw 5rem;display:grid;grid-template-columns:1fr 340px;gap:3rem;align-items:start}
+/* ═══ SECTION 1: FULL-BLEED CINEMATIC HERO ═══ */
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
 
-.cp-section{margin-bottom:3rem}
-.cp-section-title{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
-.cp-section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero-bg-color{position:absolute;inset:0;background:linear-gradient(160deg,var(--espresso) 0%,var(--espresso-2) 100%)}
 
-/* BIO */
-.cp-bio{font-family:var(--fd);font-size:18px;font-weight:400;line-height:1.8;color:var(--char);font-style:italic}
+/* Cinematic gradient overlay */
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to right, rgba(28,18,8,.85) 0%, rgba(28,18,8,.3) 60%, rgba(28,18,8,.1) 100%),
+    linear-gradient(to top, rgba(28,18,8,.9) 0%, transparent 50%);
+}
 
-/* GALLERY */
-.cp-gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.cp-gallery-grid .gallery-wide{grid-column:1/-1}
-.cp-gitem{border-radius:14px;overflow:hidden;background:var(--cream-2);cursor:pointer;position:relative}
-.cp-gitem img{width:100%;display:block;object-fit:cover;transition:transform .4s}
-.cp-gitem:hover img{transform:scale(1.05)}
-.cp-gitem.gallery-wide img{height:260px}
-.cp-gitem:not(.gallery-wide) img{height:180px}
-.cp-goverlay{position:absolute;inset:0;background:rgba(26,24,20,.35);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;border-radius:14px}
-.cp-gitem:hover .cp-goverlay{opacity:1}
-.cp-goverlay svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.5}
+/* Grain texture overlay */
+.hero-grain{
+  position:absolute;inset:0;
+  opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
 
-/* VIDEO */
-.cp-video-wrap{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--char);box-shadow:var(--sh2)}
-.cp-video-wrap iframe{width:100%;height:100%;border:none;display:block}
+.hero-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:0 8vw 6rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
 
-/* BRAND LOGOS */
-.brands-row{display:flex;flex-wrap:wrap;gap:8px}
-.brand-pill{background:var(--cream-2);border:1px solid var(--border-2);color:var(--text-2);font-size:12px;font-weight:600;padding:8px 16px;border-radius:100px;transition:all var(--t)}
-.brand-pill:hover{border-color:var(--terra);color:var(--terra);background:var(--terra-bg)}
+/* Eyebrow line */
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--rose-l)}
+.hero-eyebrow-text{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-l)}
 
-/* COLLAB TAGS */
-.cp-collab-tags{display:flex;flex-wrap:wrap;gap:7px}
-.cp-ctag{background:var(--cream-2);border:1px solid var(--border-2);color:var(--text-2);font-size:12px;font-weight:600;padding:6px 13px;border-radius:100px;transition:all var(--t)}
-.cp-ctag:hover{border-color:var(--terra);color:var(--terra);background:var(--terra-bg)}
+/* Giant name */
+.hero-name{
+  font-family:var(--fd);
+  font-size:clamp(52px,10vw,120px);
+  font-weight:900;
+  line-height:.95;
+  color:#fff;
+  letter-spacing:-.02em;
+  margin-bottom:1.25rem;
+}
 
-/* ═══ SIDEBAR ═══ */
-.cp-sidebar{}
+.hero-name-line2{
+  font-style:italic;
+  font-weight:400;
+  color:rgba(255,255,255,.7);
+  display:block;
+}
 
-/* CERTIFICATE */
-.cp-cert-panel{background:var(--char);border-radius:22px;padding:2rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
-.cp-cert-panel::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(ellipse at center,rgba(201,168,76,.18) 0%,transparent 70%);pointer-events:none}
-.ccp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;position:relative;z-index:1}
-.ccp-shield{width:48px;height:48px;background:var(--gold-bg);border:1px solid var(--gold-b);border-radius:12px;display:flex;align-items:center;justify-content:center}
-.ccp-shield svg{width:24px;height:24px;fill:var(--gold)}
-.ccp-status{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--gold-l);text-transform:uppercase;letter-spacing:.08em}
-.ccp-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:pulseGlow 2s infinite}
+/* Niche + handle row */
+.hero-meta{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-bottom:2.5rem;flex-wrap:wrap;
+}
+.hero-handle{font-family:var(--fb);font-size:14px;color:rgba(255,255,255,.5);letter-spacing:.06em}
+.hero-niche-pill{background:rgba(196,135,122,.25);border:1px solid rgba(196,135,122,.4);color:var(--rose-l);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px}
+.hero-location{font-size:13px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:5px}
 
-.ccp-name{font-family:var(--fd);font-size:22px;font-weight:700;color:#fff;margin-bottom:4px;position:relative;z-index:1}
-.ccp-title{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:1.25rem;position:relative;z-index:1}
+/* Bottom row: stats + CTA */
+.hero-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+}
 
-/* Visual certificate border */
-.ccp-cert-visual{border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;position:relative;z-index:1;background:rgba(201,168,76,.04)}
-.ccp-cert-visual::before{content:'★';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--char);color:var(--gold);font-size:16px;padding:0 8px}
-.ccp-cert-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.ccp-cert-row:last-child{margin-bottom:0}
-.ccp-cert-label{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em}
-.ccp-cert-value{font-size:12px;color:rgba(255,255,255,.7);font-family:monospace;letter-spacing:.04em}
+.hero-stats{display:flex;gap:2.5rem}
+.hero-stat-val{font-family:var(--fd);font-size:32px;font-weight:700;color:#fff;display:block;line-height:1}
+.hero-stat-lbl{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.12em;display:block;margin-top:4px}
+.hero-stat-platform{font-size:11px;color:var(--rose-l);display:block;margin-top:2px}
 
-.ccp-why{font-size:12px;color:rgba(255,255,255,.4);line-height:1.55;position:relative;z-index:1}
+.hero-cta-group{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hero-work-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--espresso);font-family:var(--fb);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;border-radius:100px;text-decoration:none;transition:all .2s}
+.hero-work-btn:hover{background:var(--rose);color:#fff;transform:translateY(-2px)}
+.hero-work-btn svg{width:14px;height:14px}
+.hero-share-btn{font-size:12px;color:rgba(255,255,255,.4);background:none;border:none;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:color .2s}
+.hero-share-btn:hover{color:rgba(255,255,255,.7)}
 
-/* CONTACT */
-.cp-contact-card{background:#fff;border:1px solid var(--border-2);border-radius:18px;overflow:hidden;margin-bottom:1.25rem;box-shadow:var(--sh1)}
-.cp-contact-hdr{padding:1rem 1.5rem;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
-.cp-contact-body{padding:.75rem 1.5rem 1.25rem}
-.cp-clink{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text-2);transition:color var(--t)}
-.cp-clink:last-child{border-bottom:none}
-.cp-clink:hover{color:var(--char)}
-.cp-ci{width:34px;height:34px;background:var(--cream-2);border:1px solid var(--border-2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t)}
-.cp-clink:hover .cp-ci{background:var(--terra-bg)}
-.cp-ci svg{width:14px;height:14px;stroke:var(--text-2);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.cp-clink:hover .cp-ci svg{stroke:var(--terra)}
-.cp-ct-type{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
-.cp-ct-val{font-size:13px;font-weight:600}
+/* Verified badge — floating */
+.hero-verified{
+  position:absolute;top:6rem;right:5vw;
+  background:rgba(196,135,122,.15);
+  border:1px solid rgba(196,135,122,.35);
+  backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:14px 18px;
+  display:flex;align-items:center;gap:10px;
+}
+.hv-shield{width:32px;height:32px;background:var(--rose);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hv-shield svg{width:17px;height:17px;fill:#fff}
+.hv-text strong{display:block;font-size:11px;font-weight:600;color:#fff;letter-spacing:.04em}
+.hv-text span{display:block;font-size:10px;color:rgba(255,255,255,.5);margin-top:1px;letter-spacing:.06em;text-transform:uppercase}
 
-/* UPSELL */
-.cp-upsell{background:var(--cream-2);border:1px solid var(--border-2);border-radius:18px;padding:1.5rem;text-align:center;margin-bottom:1.25rem}
-.cp-upsell-title{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--char);margin-bottom:.5rem}
-.cp-upsell-sub{font-size:13px;color:var(--text-3);margin-bottom:1.25rem;line-height:1.5}
+/* Scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:scrollBounce 2.5s ease-in-out infinite;
+}
+.hero-scroll span{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase;writing-mode:vertical-rl}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent)}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
 
-/* LIGHTBOX */
-.lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(26,24,20,.95);align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+/* ═══ SECTION 2: EDITORIAL INTRO / ABOUT ═══ */
+.about-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:80vh;
+}
+
+.about-img-col{position:relative;overflow:hidden;min-height:500px}
+.about-img-col img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.about-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 70%,var(--cream) 100%)}
+
+/* Floating quote block */
+.about-quote-float{
+  position:absolute;bottom:3rem;left:2.5rem;right:3rem;
+  background:rgba(250,246,240,.9);
+  backdrop-filter:blur(12px);
+  border-radius:18px;
+  padding:1.5rem;
+  border:1px solid rgba(196,135,122,.15);
+}
+.aqf-mark{font-family:var(--fd);font-size:48px;color:var(--rose);line-height:.8;margin-bottom:.5rem}
+.aqf-text{font-family:var(--fd);font-size:17px;font-style:italic;color:var(--espresso);line-height:1.5}
+
+.about-text-col{
+  padding:6rem 6vw 6rem 4rem;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--cream);
+}
+
+.about-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.about-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+
+.about-h2{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;color:var(--espresso);letter-spacing:-.015em;margin-bottom:1.5rem}
+.about-h2 em{font-style:italic;color:var(--rose)}
+
+.about-body{font-size:15px;color:var(--text-2);line-height:1.85;margin-bottom:2rem}
+
+/* Stat pills row */
+.about-stat-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2.5rem}
+.asp{background:var(--cream-2);border:1px solid var(--cream-3);border-radius:12px;padding:14px 20px;text-align:center}
+.asp-val{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--espresso);display:block;line-height:1}
+.asp-lbl{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;display:block;margin-top:4px}
+.asp-platform{font-size:11px;color:var(--rose);display:block;margin-top:2px;font-weight:600}
+
+/* ═══ SECTION 3: CONTENT GALLERY — MAGAZINE GRID ═══ */
+.gallery-section{padding:5rem 0;background:var(--cream-2)}
+.gallery-header{padding:0 5vw 3rem;display:flex;align-items:flex-end;justify-content:space-between}
+.gallery-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:.5rem}
+.gallery-title{font-family:var(--fd);font-size:clamp(28px,4vw,48px);font-weight:700;color:var(--espresso);letter-spacing:-.015em}
+.gallery-count{font-family:var(--fd);font-size:14px;color:var(--text-3);font-style:italic}
+
+/* Masonry-style grid */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:4px;
+  padding:0 4px;
+}
+
+.gi{overflow:hidden;position:relative;cursor:pointer;background:var(--cream-3)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.4,0,.2,1),filter .3s}
+.gi:hover img{transform:scale(1.06);filter:brightness(.85)}
+.gi-overlay{position:absolute;inset:0;background:rgba(28,18,8,.45);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center}
+.gi:hover .gi-overlay{opacity:1}
+.gi-expand{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gi-expand svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.5}
+
+/* Grid placements — magazine layout */
+.gi-1{grid-column:1/8;grid-row:1;height:420px}
+.gi-2{grid-column:8/13;grid-row:1;height:420px}
+.gi-3{grid-column:1/5;grid-row:2;height:300px}
+.gi-4{grid-column:5/9;grid-row:2;height:300px}
+.gi-5{grid-column:9/13;grid-row:2;height:300px}
+.gi-6{grid-column:1/7;grid-row:3;height:380px}
+.gi-7{grid-column:7/13;grid-row:3;height:380px}
+
+/* Fallback for fewer images */
+.gi-auto{grid-column:auto/span 4;height:280px}
+
+/* ═══ SECTION 4: VIDEO ═══ */
+.video-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:60vh;
+  overflow:hidden;
+}
+
+.video-text-col{
+  background:var(--espresso);
+  padding:6rem 5vw 6rem 6vw;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+.video-text-col::before{
+  content:'REEL';
+  position:absolute;bottom:-40px;right:-20px;
+  font-family:var(--fd);font-size:180px;font-weight:900;
+  color:rgba(255,255,255,.03);
+  line-height:1;pointer-events:none;
+  letter-spacing:-.05em;
+}
+
+.video-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-l);margin-bottom:1.5rem;display:flex;align-items:center;gap:10px}
+.video-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.video-h2{font-family:var(--fd);font-size:clamp(28px,4vw,50px);font-weight:700;color:#fff;letter-spacing:-.015em;margin-bottom:1rem;line-height:1.1}
+.video-h2 em{font-style:italic;color:var(--rose-l)}
+.video-body{font-size:14px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:2rem}
+
+.video-embed-col{position:relative;overflow:hidden;background:#000}
+.video-embed-col iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.video-placeholder-col{background:var(--espresso-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem}
+.video-placeholder-col p{font-size:14px;color:rgba(255,255,255,.3);text-align:center;max-width:220px;line-height:1.5}
+
+/* ═══ SECTION 5: BRANDS / WHAT I DO ═══ */
+.brands-section{
+  padding:6rem 5vw;
+  background:var(--cream);
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+
+.brands-text-col{}
+.brands-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.brands-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.brands-h2{font-family:var(--fd);font-size:clamp(28px,3.5vw,46px);font-weight:700;color:var(--espresso);letter-spacing:-.015em;margin-bottom:1.25rem;line-height:1.1}
+.brands-body{font-size:14px;color:var(--text-2);line-height:1.85;margin-bottom:2rem}
+
+/* Industry pills */
+.industry-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem}
+.ip{background:var(--cream-2);border:1px solid var(--cream-3);color:var(--text-2);font-size:12px;font-weight:500;padding:8px 16px;border-radius:100px;transition:all .2s}
+.ip:hover{border-color:var(--rose);color:var(--rose);background:rgba(196,135,122,.06)}
+
+/* Collab type cards */
+.collab-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc{background:var(--cream-2);border:1px solid var(--cream-3);border-radius:16px;padding:1.25rem;transition:all .2s}
+.cc:hover{border-color:var(--rose-l);background:rgba(196,135,122,.04);transform:translateY(-2px)}
+.cc-icon{font-size:22px;margin-bottom:.5rem}
+.cc-name{font-size:13px;font-weight:600;color:var(--espresso);line-height:1.3}
+
+/* ═══ SECTION 6: CERTIFICATE — EDITORIAL STYLE ═══ */
+.cert-section{
+  background:var(--espresso);
+  padding:5rem 5vw;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+
+.cert-section::before{
+  content:'';
+  position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+  background:radial-gradient(ellipse at center,rgba(196,135,122,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.cert-text-col{}
+.cert-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-l);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.cert-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.cert-h2{font-family:var(--fd);font-size:clamp(28px,3.5vw,46px);font-weight:700;color:#fff;letter-spacing:-.015em;margin-bottom:1.25rem;line-height:1.1}
+.cert-h2 em{font-style:italic;color:var(--rose-l)}
+.cert-body{font-size:14px;color:rgba(255,255,255,.45);line-height:1.85;margin-bottom:1.5rem}
+.cert-points{display:flex;flex-direction:column;gap:10px}
+.cert-point{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:rgba(255,255,255,.6);line-height:1.5}
+.cert-point-dot{width:6px;height:6px;background:var(--rose);border-radius:50%;flex-shrink:0;margin-top:6px}
+
+/* The actual certificate visual */
+.cert-visual-col{display:flex;justify-content:center}
+.cert-card{
+  background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.02) 100%);
+  border:1px solid rgba(196,135,122,.3);
+  border-radius:24px;
+  padding:2.5rem;
+  width:100%;
+  max-width:380px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(4px);
+}
+
+/* Decorative corner lines */
+.cert-card::before{content:'';position:absolute;top:12px;left:12px;right:12px;bottom:12px;border:1px solid rgba(196,135,122,.12);border-radius:16px;pointer-events:none}
+
+.cert-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.cert-logo{font-family:var(--fd);font-size:14px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.04em}
+.cert-seal{width:44px;height:44px;border:1.5px solid rgba(196,135,122,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cert-seal svg{width:22px;height:22px;fill:var(--rose-l)}
+
+.cert-title{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.5rem}
+.cert-name{font-family:var(--fd);font-size:28px;font-weight:700;color:#fff;margin-bottom:.25rem;line-height:1.1}
+.cert-subtitle{font-size:12px;color:var(--rose-l);margin-bottom:2rem;letter-spacing:.04em}
+
+.cert-divider{height:1px;background:linear-gradient(to right,rgba(196,135,122,.4),rgba(196,135,122,.05));margin:1.5rem 0}
+
+.cert-fields{display:grid;gap:12px;margin-bottom:1.5rem}
+.cf{display:flex;justify-content:space-between;align-items:center}
+.cf-label{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.12em}
+.cf-value{font-size:12px;color:rgba(255,255,255,.7);font-family:monospace;letter-spacing:.04em}
+
+.cert-status{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(74,124,89,.15);border:1px solid rgba(74,124,89,.25);border-radius:10px}
+.cert-status-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:certPulse 2s infinite}
+@keyframes certPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}70%{opacity:.8;box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.cert-status-text{font-size:12px;color:rgba(74,222,128,.9);font-weight:500}
+
+/* ═══ SECTION 7: CONTACT EDITORIAL ═══ */
+.contact-section{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:60vh;
+}
+
+.contact-img-col{position:relative;overflow:hidden;min-height:400px}
+.contact-img-col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact-img-col-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--espresso-2) 0%,var(--rose-d) 100%);display:flex;align-items:center;justify-content:center}
+.contact-img-col-bg .big-initial{font-family:var(--fd);font-size:clamp(120px,20vw,220px);font-weight:900;color:rgba(255,255,255,.06);line-height:.85}
+
+.contact-text-col{
+  background:var(--cream-2);
+  padding:6rem 5vw;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.contact-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.contact-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.contact-h2{font-family:var(--fd);font-size:clamp(28px,3.5vw,46px);font-weight:700;color:var(--espresso);letter-spacing:-.015em;margin-bottom:1.25rem;line-height:1.1}
+.contact-h2 em{font-style:italic;color:var(--rose)}
+.contact-sub{font-size:14px;color:var(--text-2);line-height:1.8;margin-bottom:2.5rem}
+
+.contact-links{display:flex;flex-direction:column;gap:10px;margin-bottom:2.5rem}
+.cl{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#fff;border:1px solid var(--cream-3);border-radius:14px;text-decoration:none;color:var(--text-1);transition:all .2s}
+.cl:hover{border-color:var(--rose-l);transform:translateX(4px);box-shadow:0 4px 16px rgba(196,135,122,.12)}
+.cl-icon{width:36px;height:36px;background:var(--cream-2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.cl:hover .cl-icon{background:rgba(196,135,122,.1)}
+.cl-icon svg{width:15px;height:15px;stroke:var(--text-2);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.cl:hover .cl-icon svg{stroke:var(--rose)}
+.cl-type{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+.cl-value{font-size:14px;font-weight:500;color:var(--espresso)}
+
+.contact-work-btn{display:inline-flex;align-items:center;gap:10px;background:var(--espresso);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:16px 32px;border-radius:100px;text-decoration:none;transition:all .2s;align-self:flex-start}
+.contact-work-btn:hover{background:var(--rose-d);transform:translateY(-2px)}
+
+/* ═══ SECTION 8: CTA CLOSER ═══ */
+.cta-closer{
+  background:var(--cream-3);
+  padding:6rem 5vw;
+  text-align:center;
+  border-top:1px solid rgba(196,135,122,.15);
+}
+.cta-closer-eyebrow{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:10px}
+.cta-closer-eyebrow::before,.cta-closer-eyebrow::after{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+.cta-h2{font-family:var(--fd);font-size:clamp(30px,5vw,60px);font-weight:700;color:var(--espresso);letter-spacing:-.02em;margin-bottom:1rem;line-height:1.06}
+.cta-h2 em{font-style:italic;color:var(--rose)}
+.cta-sub{font-size:16px;color:var(--text-2);max-width:480px;margin:0 auto 2.5rem;line-height:1.7}
+.cta-actions{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.cta-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--espresso);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:16px 32px;border-radius:100px;text-decoration:none;transition:all .2s}
+.cta-btn-primary:hover{background:var(--rose-d);transform:translateY(-2px)}
+.cta-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--espresso);font-family:var(--fb);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:16px 32px;border-radius:100px;text-decoration:none;border:1.5px solid rgba(28,18,8,.2);transition:all .2s}
+.cta-btn-secondary:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ═══ MINI FOOTER ═══ */
+.mfooter{background:var(--espresso);padding:2rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.mfooter-logo{font-family:var(--fd);font-size:16px;color:rgba(255,255,255,.5);text-decoration:none}
+.mfooter p{font-size:12px;color:rgba(255,255,255,.25)}
+
+/* ═══ LIGHTBOX ═══ */
+.lightbox{display:none;position:fixed;inset:0;z-index:999;background:rgba(28,18,8,.96);align-items:center;justify-content:center;backdrop-filter:blur(10px)}
 .lightbox.open{display:flex}
-.lb-img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:16px}
-.lb-close{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.lb-close svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.lb-img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.05)}
+.lb-close svg{width:16px;height:16px;stroke:rgba(255,255,255,.7);fill:none;stroke-width:2;stroke-linecap:round}
 
-/* CTA STRIP */
-.cp-cta-strip{background:var(--terra);padding:4rem 5vw;text-align:center}
-.cp-cta-h2{font-family:var(--fd);font-size:clamp(24px,4vw,42px);font-weight:700;color:#fff;margin-bottom:.75rem}
-.cp-cta-sub{font-size:15px;color:rgba(255,255,255,.75);margin-bottom:1.75rem}
+/* Alert */
+.cp-share-alert{display:none;position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--espresso);color:#fff;font-size:13px;padding:12px 24px;border-radius:100px;letter-spacing:.04em;z-index:200}
+.cp-share-alert.show{display:block}
 
-/* RESPONSIVE */
-@media(max-width:860px){
-  .cp-hero{height:360px}
-  .cp-hero-content{padding:0 1.5rem 2rem}
-  .cp-avatar{width:84px;height:84px}
-  .cp-name{font-size:24px}
-  .cp-stats-bar{flex-wrap:wrap}
-  .cp-stat{min-width:50%;border-right:none;border-bottom:1px solid rgba(255,255,255,.06)}
-  .cp-body{grid-template-columns:1fr;gap:2rem}
-  .cp-gallery-grid{grid-template-columns:1fr}
-  .cp-gitem.gallery-wide img,.cp-gitem:not(.gallery-wide) img{height:220px}
-  .cp-pitch-inner{flex-direction:column;gap:1rem}
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .about-section{grid-template-columns:1fr}
+  .about-img-col{min-height:350px}
+  .about-quote-float{display:none}
+  .video-section{grid-template-columns:1fr}
+  .video-embed-col{min-height:280px}
+  .brands-section{grid-template-columns:1fr;gap:3rem}
+  .cert-section{grid-template-columns:1fr}
+  .contact-section{grid-template-columns:1fr}
+  .contact-img-col{min-height:300px}
+  .hero-verified{display:none}
+  .gi-1,.gi-2{grid-column:span 12!important;height:280px}
+  .gi-3,.gi-4,.gi-5{grid-column:span 6!important;height:200px}
+  .gi-5{grid-column:1/-1!important}
+  .gi-6,.gi-7{grid-column:span 12!important;height:240px}
+  .hero-name{font-size:clamp(40px,12vw,70px)}
+  .hero-stats{gap:1.5rem}
+  .collab-cards{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <a href="/" class="nav-logo"><div class="nav-dot"></div>Rising Digitally</a>
-  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/creators">All Creators</a></li></ul>
-  <div class="nav-right"><a href="/apply" class="btn btn-md btn-terra">Get My Profile →</a></div>
+<!-- NAV -->
+<nav class="mnav" id="mnav">
+  <a href="/creators" class="mnav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    All Creators
+  </a>
+  <a href="/" class="mnav-logo">Rising Digitally</a>
+  <a href="/apply" class="mnav-cta">Get My Profile →</a>
 </nav>
 
-<!-- HERO -->
-<div class="cp-hero">
+<!-- ═══════════ SECTION 1: CINEMATIC HERO ═══════════ -->
+<section class="hero">
   <% if (creator.profile_image) { %>
-    <img class="cp-hero-bg" src="<%= creator.profile_image %>" alt="<%= creator.name %>">
+    <img class="hero-bg-img" src="<%= creator.profile_image %>" alt="<%= creator.name %>">
+  <% } else { %>
+    <div class="hero-bg-color"></div>
   <% } %>
-  <div class="cp-hero-overlay"></div>
-  <div class="cp-hero-content">
-    <div class="cp-hero-left">
-      <div class="cp-avatar-wrap">
-        <div class="cp-avatar-ring"></div>
-        <% if (creator.profile_image) { %>
-          <img class="cp-avatar" src="<%= creator.profile_image %>" alt="<%= creator.name %>" onerror="this.style.background='var(--char-3)'">
-        <% } else { %>
-          <div class="cp-avatar" style="display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:40px;font-weight:700;color:rgba(255,255,255,.4)"><%= creator.name.charAt(0) %></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+
+  <!-- Verified badge top right -->
+  <div class="hero-verified">
+    <div class="hv-shield"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg></div>
+    <div class="hv-text">
+      <strong>KOL Verified</strong>
+      <span>Rising Digitally</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Key Opinion Leader</span>
+    </div>
+
+    <h1 class="hero-name">
+      <%= creator.name.split(' ')[0] || creator.name %>
+      <% if(creator.name.split(' ').length > 1) { %>
+        <span class="hero-name-line2"><%= creator.name.split(' ').slice(1).join(' ') %></span>
+      <% } %>
+    </h1>
+
+    <div class="hero-meta">
+      <span class="hero-handle">@<%= creator.username %></span>
+      <% if(creator.niche) { %><span class="hero-niche-pill"><%= creator.niche %></span><% } %>
+      <% if(creator.location) { %><span class="hero-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><%= creator.location %></span><% } %>
+    </div>
+
+    <div class="hero-bottom">
+      <% if(creator.stats && creator.stats.length > 0) { %>
+      <div class="hero-stats">
+        <% for(var si=0;si<Math.min(creator.stats.length,3);si++){var s=creator.stats[si]; %>
+          <div>
+            <span class="hero-stat-val"><%= s.followers||'—' %></span>
+            <span class="hero-stat-lbl">Followers</span>
+            <span class="hero-stat-platform"><%= s.platform %></span>
+          </div>
+          <% if(s.engagementRate){%>
+          <div>
+            <span class="hero-stat-val"><%= s.engagementRate %></span>
+            <span class="hero-stat-lbl">Engagement</span>
+            <span class="hero-stat-platform"><%= s.platform %></span>
+          </div>
+          <%}%>
+        <%}%>
+      </div>
+      <% } %>
+
+      <div class="hero-cta-group">
+        <% if(creator.email) { %>
+          <a href="mailto:<%= creator.email %>" class="hero-work-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            Work With Me
+          </a>
         <% } %>
-        <div class="cp-verified-stamp"><svg viewBox="0 0 16 16"><polyline points="3,8 6.5,11.5 13,4.5"/></svg></div>
-      </div>
-      <div class="cp-identity">
-        <div class="cp-name"><%= creator.name %><span class="cp-kol-badge">✦ KOL Verified</span></div>
-        <div class="cp-sub">@<%= creator.username %><% if(creator.location){%><span>·</span><span><%= creator.location %></span><%}%><% if(creator.niche){%><span class="cp-niche-tag"><%= creator.niche %></span><%}%></div>
+        <button class="hero-share-btn" onclick="shareProfile()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          Share Profile
+        </button>
       </div>
     </div>
-    <% if(creator.email){%><a href="mailto:<%= creator.email %>" class="btn btn-lg btn-terra">Work With Me</a><%}%>
   </div>
-</div>
 
-<!-- STATS BAR -->
-<% if(creator.stats && creator.stats.length > 0){%>
-<div class="cp-stats-bar">
-  <% for(var si=0;si<creator.stats.length;si++){var s=creator.stats[si];%>
-    <div class="cp-stat"><span class="cp-stat-val"><%= s.followers||'—' %></span><span class="cp-stat-lbl">Followers</span><span class="cp-stat-platform"><%= s.platform %></span></div>
-    <%if(s.engagementRate){%><div class="cp-stat"><span class="cp-stat-val"><%= s.engagementRate %></span><span class="cp-stat-lbl">Eng. Rate</span><span class="cp-stat-platform"><%= s.platform %></span></div><%}%>
-    <%if(s.avgLikes){%><div class="cp-stat"><span class="cp-stat-val"><%= s.avgLikes %></span><span class="cp-stat-lbl">Avg. Likes</span><span class="cp-stat-platform"><%= s.platform %></span></div><%}%>
-  <%}%>
-</div>
-<%}%>
-
-<!-- PITCH STRIP -->
-<%if(creator.bio){%>
-<div class="cp-pitch-strip">
-  <div class="cp-pitch-inner">
-    <blockquote class="cp-pitch-quote">"<%= creator.bio.length>180 ? creator.bio.substring(0,180)+'…' : creator.bio %>"</blockquote>
-    <%if(creator.email){%><a href="mailto:<%= creator.email %>" class="btn btn-md btn-terra" style="flex-shrink:0">Collaborate →</a><%}%>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
   </div>
-</div>
-<%}%>
+</section>
 
-<!-- BODY -->
-<div class="cp-body">
+<!-- ═══════════ SECTION 2: EDITORIAL ABOUT ═══════════ -->
+<% if(creator.bio) { %>
+<section class="about-section">
+  <!-- Photo side -->
+  <div class="about-img-col">
+    <% if(creator.images && creator.images.length > 0) { %>
+      <img src="<%= creator.images[0] %>" alt="<%= creator.name %>" onerror="this.style.background='var(--cream-3)'">
+    <% } else if(creator.profile_image) { %>
+      <img src="<%= creator.profile_image %>" alt="<%= creator.name %>" onerror="this.style.background='var(--cream-3)'">
+    <% } else { %>
+      <div style="width:100%;height:100%;background:var(--cream-3);display:flex;align-items:center;justify-content:center"><span style="font-family:var(--fd);font-size:120px;font-weight:700;color:rgba(28,18,8,.08)"><%= creator.name.charAt(0) %></span></div>
+    <% } %>
+    <div class="about-img-overlay"></div>
+
+    <% if(creator.bio) { %>
+    <div class="about-quote-float">
+      <div class="aqf-mark">"</div>
+      <div class="aqf-text"><%= creator.bio.length > 120 ? creator.bio.substring(0,120) + '…' : creator.bio %></div>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- Text side -->
+  <div class="about-text-col">
+    <div class="about-eyebrow">About</div>
+    <h2 class="about-h2">
+      More than content.<br>
+      <em>A brand in motion.</em>
+    </h2>
+    <p class="about-body"><%= creator.bio %></p>
+
+    <!-- Stat pills -->
+    <% if(creator.stats && creator.stats.length > 0) { %>
+    <div class="about-stat-pills">
+      <% for(var si2=0;si2<creator.stats.length;si2++){var s2=creator.stats[si2]; %>
+        <div class="asp">
+          <span class="asp-val"><%= s2.followers||'—' %></span>
+          <span class="asp-lbl">Followers</span>
+          <span class="asp-platform"><%= s2.platform %></span>
+        </div>
+        <% if(s2.engagementRate){ %>
+        <div class="asp">
+          <span class="asp-val"><%= s2.engagementRate %></span>
+          <span class="asp-lbl">Eng. Rate</span>
+          <span class="asp-platform"><%= s2.platform %></span>
+        </div>
+        <% } %>
+      <% } %>
+    </div>
+    <% } %>
+
+    <% if(creator.email) { %>
+      <a href="mailto:<%= creator.email %>" style="display:inline-flex;align-items:center;gap:8px;background:var(--espresso);color:#fff;font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;border-radius:100px;text-decoration:none;transition:all .2s;align-self:flex-start">
+        Let's Collaborate →
+      </a>
+    <% } %>
+  </div>
+</section>
+<% } %>
+
+<!-- ═══════════ SECTION 3: GALLERY ═══════════ -->
+<div id="gallery-section" style="display:none">
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <div>
+        <div class="gallery-eyebrow">Portfolio</div>
+        <div class="gallery-title">Content Gallery</div>
+      </div>
+      <div class="gallery-count" id="gallery-count"></div>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+</div>
+
+<!-- ═══════════ SECTION 4: VIDEO ═══════════ -->
+<section class="video-section">
+  <div class="video-text-col">
+    <div class="video-eyebrow">Featured</div>
+    <h2 class="video-h2">Watch The<br><em>Work In Action</em></h2>
+    <p class="video-body">Content that stops the scroll, starts the conversation, and drives brands to reach out. This is what brands pay for.</p>
+    <% if(creator.email) { %>
+      <a href="mailto:<%= creator.email %>" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;font-family:var(--fb);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 24px;border-radius:100px;text-decoration:none;transition:all .2s;align-self:flex-start">
+        Discuss a Collab →
+      </a>
+    <% } %>
+  </div>
+
+  <% if(creator.video_url) { %>
+  <div class="video-embed-col">
+    <iframe src="<%= creator.video_url %>" allowfullscreen loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  </div>
+  <% } else { %>
+  <div class="video-placeholder-col">
+    <div style="width:64px;height:64px;border:1.5px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </div>
+    <p>Video reel coming soon</p>
+  </div>
+  <% } %>
+</section>
+
+<!-- ═══════════ SECTION 5: BRANDS / WHAT I DO ═══════════ -->
+<section class="brands-section">
+  <div class="brands-text-col">
+    <div class="brands-eyebrow">Expertise</div>
+    <h2 class="brands-h2">Industries &<br>Collaboration Types</h2>
+    <p class="brands-body">Specialized content that resonates with real audiences and drives measurable results for brands across industries.</p>
+
+    <div class="industry-pills">
+      <span class="ip">Beauty & Skincare</span>
+      <span class="ip">Fashion & Lifestyle</span>
+      <span class="ip">Health & Wellness</span>
+      <span class="ip">Food & Beverage</span>
+      <span class="ip">Travel</span>
+      <span class="ip">Tech & Apps</span>
+      <span class="ip">Home & Decor</span>
+      <span class="ip">Fitness</span>
+    </div>
+  </div>
+
   <div>
-
-    <!-- FULL BIO -->
-    <%if(creator.bio){%>
-    <div class="cp-section">
-      <div class="cp-section-title">About</div>
-      <p class="cp-bio"><%= creator.bio %></p>
+    <% if(creator.collab_types && creator.collab_types.length > 0) { %>
+    <div class="collab-cards">
+      <% var icons=['📸','🎬','🤝','✍️','📊','🎯','🌟','📦']; %>
+      <% for(var ci=0;ci<creator.collab_types.length;ci++) { %>
+        <div class="cc">
+          <div class="cc-icon"><%= icons[ci % icons.length] %></div>
+          <div class="cc-name"><%= creator.collab_types[ci] %></div>
+        </div>
+      <% } %>
     </div>
-    <%}%>
-
-    <!-- GALLERY -->
-    <div class="cp-section" id="gallery-section" style="display:none">
-      <div class="cp-section-title">Content Gallery <span style="font-size:11px;color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0" id="gallery-count"></span></div>
-      <div class="cp-gallery-grid" id="gallery-grid"></div>
+    <% } else { %>
+    <div class="collab-cards">
+      <div class="cc"><div class="cc-icon">📸</div><div class="cc-name">Sponsored Posts</div></div>
+      <div class="cc"><div class="cc-icon">🎬</div><div class="cc-name">UGC Content</div></div>
+      <div class="cc"><div class="cc-icon">🤝</div><div class="cc-name">Brand Ambassadorship</div></div>
+      <div class="cc"><div class="cc-icon">📦</div><div class="cc-name">Product Reviews</div></div>
+      <div class="cc"><div class="cc-icon">📊</div><div class="cc-name">Affiliate Marketing</div></div>
+      <div class="cc"><div class="cc-icon">🌟</div><div class="cc-name">Events & Activations</div></div>
     </div>
+    <% } %>
+  </div>
+</section>
 
-    <!-- VIDEO -->
-    <%if(creator.video_url){%>
-    <div class="cp-section">
-      <div class="cp-section-title">Featured Video</div>
-      <div class="cp-video-wrap">
-        <iframe src="<%= creator.video_url %>" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
+<!-- ═══════════ SECTION 6: CERTIFICATE ═══════════ -->
+<section class="cert-section">
+  <div class="cert-text-col">
+    <div class="cert-eyebrow">Verification</div>
+    <h2 class="cert-h2">KOL Certified by<br><em>Rising Digitally</em></h2>
+    <p class="cert-body">This isn't a random badge. KOL verification means this creator's profile, positioning, stats, and outreach strategy have been reviewed and approved by our team — the same team that has managed 4,000+ brand campaigns globally.</p>
+    <div class="cert-points">
+      <div class="cert-point"><div class="cert-point-dot"></div>Profile stats independently reviewed and confirmed</div>
+      <div class="cert-point"><div class="cert-point-dot"></div>Bio and positioning written by campaign strategy experts</div>
+      <div class="cert-point"><div class="cert-point-dot"></div>Content quality assessed against brand-deal standards</div>
+      <div class="cert-point"><div class="cert-point-dot"></div>Outreach-ready — brands can contact directly</div>
     </div>
-    <%}%>
-
-    <!-- BRANDS OPEN TO -->
-    <div class="cp-section">
-      <div class="cp-section-title">Industries & Niches</div>
-      <div class="brands-row">
-        <span class="brand-pill">Beauty & Skincare</span>
-        <span class="brand-pill">Fashion & Lifestyle</span>
-        <span class="brand-pill">Health & Wellness</span>
-        <span class="brand-pill">Food & Beverage</span>
-        <span class="brand-pill">Travel & Hospitality</span>
-        <span class="brand-pill">Tech & Apps</span>
-        <span class="brand-pill">Home & Decor</span>
-        <span class="brand-pill">Fitness & Sports</span>
-      </div>
-    </div>
-
-    <!-- COLLAB TYPES -->
-    <%if(creator.collab_types && creator.collab_types.length>0){%>
-    <div class="cp-section">
-      <div class="cp-section-title">Collaboration Types</div>
-      <div class="cp-collab-tags">
-        <%for(var ci=0;ci<creator.collab_types.length;ci++){%><span class="cp-ctag"><%= creator.collab_types[ci] %></span><%}%>
-      </div>
-    </div>
-    <%}%>
-
   </div>
 
-  <!-- SIDEBAR -->
-  <div class="cp-sidebar">
-
-    <!-- KOL CERTIFICATE PANEL -->
-    <div class="cp-cert-panel">
-      <div class="ccp-top">
-        <div class="ccp-shield"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg></div>
-        <div class="ccp-status"><div class="ccp-dot"></div>Verified Active</div>
+  <div class="cert-visual-col">
+    <div class="cert-card">
+      <div class="cert-card-header">
+        <div class="cert-logo">Rising Digitally</div>
+        <div class="cert-seal"><svg viewBox="0 0 24 24"><path d="M12 2L4 7v5c0 4.5 3.4 8.7 8 9.9 4.6-1.2 8-5.4 8-9.9V7L12 2z"/></svg></div>
       </div>
-      <div class="ccp-name"><%= creator.name %></div>
-      <div class="ccp-title">Certified Key Opinion Leader · Rising Digitally</div>
-      <div class="ccp-cert-visual">
-        <div class="ccp-cert-row"><span class="ccp-cert-label">Certificate ID</span><span class="ccp-cert-value" id="cert-id">RD-LOADING</span></div>
-        <div class="ccp-cert-row"><span class="ccp-cert-label">Verified On</span><span class="ccp-cert-value" id="verified-date">—</span></div>
-        <div class="ccp-cert-row"><span class="ccp-cert-label">Profile Level</span><span class="ccp-cert-value">KOL Professional</span></div>
-        <div class="ccp-cert-row"><span class="ccp-cert-label">Status</span><span class="ccp-cert-value" style="color:#4ade80">✓ Active & Verified</span></div>
+      <div class="cert-title">Certificate of Verification</div>
+      <div class="cert-name"><%= creator.name %></div>
+      <div class="cert-subtitle">Key Opinion Leader · <%= creator.niche || 'Content Creator' %></div>
+      <div class="cert-divider"></div>
+      <div class="cert-fields">
+        <div class="cf"><span class="cf-label">Certificate ID</span><span class="cf-value" id="cert-id">RD-LOADING</span></div>
+        <div class="cf"><span class="cf-label">Profile Level</span><span class="cf-value">KOL Professional</span></div>
+        <div class="cf"><span class="cf-label">Verified On</span><span class="cf-value" id="cert-date">—</span></div>
+        <div class="cf"><span class="cf-label">Issuing Body</span><span class="cf-value">Rising Digitally</span></div>
       </div>
-      <p class="ccp-why">This creator's profile, stats, and positioning have been reviewed and verified by the Rising Digitally team. KOL status means this creator is brand-deal ready.</p>
+      <div class="cert-status">
+        <div class="cert-status-dot"></div>
+        <span class="cert-status-text">Active & Verified · Brand-Deal Ready</span>
+      </div>
     </div>
-
-    <!-- CONTACT -->
-    <div class="cp-contact-card" id="contact-card" style="display:none">
-      <div class="cp-contact-hdr">Contact & Socials</div>
-      <div class="cp-contact-body" id="contact-body"></div>
-    </div>
-
-    <!-- SHARE -->
-    <div style="margin-bottom:1.25rem">
-      <button class="btn btn-md btn-ghost w-full" onclick="shareProfile()">Share This Profile</button>
-      <div class="alert alert-success" id="share-msg" style="margin-top:8px">Link copied to clipboard!</div>
-    </div>
-
-    <!-- UPSELL -->
-    <div class="cp-upsell">
-      <div class="cp-upsell-title">Want a profile like this?</div>
-      <p class="cp-upsell-sub">Get your KOL-ready creator profile live in 24 hours. One-time investment.</p>
-      <a href="/apply" class="btn btn-md btn-terra w-full">Get Mine →</a>
-      <div style="font-size:11px;color:var(--text-3);margin-top:.5rem">Starting at $97 · No monthly fees</div>
-    </div>
-
   </div>
-</div>
+</section>
 
-<!-- CTA STRIP -->
-<div class="cp-cta-strip">
-  <div class="cp-cta-h2">Ready to look like this?</div>
-  <p class="cp-cta-sub">Get your brand-ready KOL profile live in 24 hours. One-time investment, lifetime returns.</p>
-  <div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap">
-    <a href="/apply" class="btn btn-xl btn-dark">Get My Profile →</a>
-    <a href="/creators" class="btn btn-xl btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">See All Creators</a>
+<!-- ═══════════ SECTION 7: CONTACT ═══════════ -->
+<section class="contact-section">
+  <div class="contact-img-col">
+    <% if(creator.images && creator.images.length > 1) { %>
+      <img src="<%= creator.images[1] %>" alt="<%= creator.name %>" onerror="this.parentElement.innerHTML='<div class=contact-img-col-bg><div class=big-initial><%= creator.name.charAt(0) %></div></div>'">
+    <% } else if(creator.profile_image) { %>
+      <img src="<%= creator.profile_image %>" alt="<%= creator.name %>">
+    <% } else { %>
+      <div class="contact-img-col-bg"><div class="big-initial"><%= creator.name.charAt(0) %></div></div>
+    <% } %>
   </div>
-</div>
 
-<footer class="footer" style="margin-top:0">
-  <a href="/" class="footer-logo">Rising Digitally</a>
+  <div class="contact-text-col">
+    <div class="contact-eyebrow">Get In Touch</div>
+    <h2 class="contact-h2">Let's Create<br><em>Something Together</em></h2>
+    <p class="contact-sub">Looking for authentic content that converts? Let's discuss your campaign goals and find the perfect collaboration format.</p>
+
+    <div class="contact-links" id="contact-links"></div>
+
+    <% if(creator.email) { %>
+      <a href="mailto:<%= creator.email %>" class="contact-work-btn">Send a Collaboration Request →</a>
+    <% } %>
+  </div>
+</section>
+
+<!-- ═══════════ SECTION 8: CTA CLOSER ═══════════ -->
+<section class="cta-closer">
+  <div class="cta-closer-eyebrow">Rising Digitally</div>
+  <h2 class="cta-h2">Want a profile<br><em>exactly like this?</em></h2>
+  <p class="cta-sub">Get your own brand-ready KOL profile live in 24 hours. The same quality. Your face. Your story. Your brand.</p>
+  <div class="cta-actions">
+    <a href="/apply" class="cta-btn-primary">Get My Profile →</a>
+    <a href="/creators" class="cta-btn-secondary">See All Creators</a>
+  </div>
+  <p style="font-size:12px;color:var(--text-3);margin-top:1.25rem">Starting at $97 · Live in 24 hours · 14-day guarantee</p>
+</section>
+
+<footer class="mfooter">
+  <a href="/" class="mfooter-logo">Rising Digitally</a>
   <p>© 2025 Rising Digitally · Transforming Influencers Into Key Opinion Leaders</p>
-  <a href="/apply" class="btn btn-sm btn-terra">Get Started →</a>
+  <a href="/apply" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:100px;text-decoration:none">Get Started →</a>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -327,47 +783,62 @@
   <img class="lb-img" id="lb-img" src="" alt="">
 </div>
 
+<div class="cp-share-alert" id="share-alert">Link copied to clipboard!</div>
+
 <script>
-var IMAGES = <%- JSON.stringify(creator.images || []) %>;
+var IMAGES  = <%- JSON.stringify(creator.images || []) %>;
 var EMAIL    = <%- creator.email    ? JSON.stringify(creator.email)    : 'null' %>;
 var PHONE    = <%- creator.phone    ? JSON.stringify(creator.phone)    : 'null' %>;
 var INSTAGRAM= <%- creator.instagram? JSON.stringify(creator.instagram): 'null' %>;
-var TIKTOK   = <%- creator.tiktok   ? JSON.stringify(creator.tiktok)  : 'null' %>;
+var TIKTOK   = <%- creator.tiktok  ? JSON.stringify(creator.tiktok)   : 'null' %>;
 var YOUTUBE  = <%- creator.youtube  ? JSON.stringify(creator.youtube)  : 'null' %>;
 var WEBSITE  = <%- creator.website  ? JSON.stringify(creator.website)  : 'null' %>;
-var PHONE2   = <%- creator.phone    ? JSON.stringify(creator.phone)    : 'null' %>;
 var CREATED  = <%- creator.created_at? JSON.stringify(creator.created_at): 'null' %>;
 
-// Cert
+// Nav scroll effect
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('mnav');
+  if (window.scrollY > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Certificate
 document.getElementById('cert-id').textContent = 'RD-' + Math.random().toString(36).substr(2,9).toUpperCase();
 if (CREATED) {
   var d = new Date(CREATED);
-  document.getElementById('verified-date').textContent = d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('cert-date').textContent = d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 }
 
-// Gallery
+// Gallery — magazine grid layout
 function renderGallery() {
   if (!IMAGES || !IMAGES.length) return;
-  document.getElementById('gallery-section').style.display = 'block';
+  var section = document.getElementById('gallery-section');
   var grid = document.getElementById('gallery-grid');
   var countEl = document.getElementById('gallery-count');
+  section.style.display = 'block';
   var loaded = 0;
+  var gridClasses = ['gi gi-1','gi gi-2','gi gi-3','gi gi-4','gi gi-5','gi gi-6','gi gi-7'];
+
   IMAGES.forEach(function(url, i) {
     if (!url || !url.trim()) return;
     var item = document.createElement('div');
-    item.className = 'cp-gitem' + (i === 0 ? ' gallery-wide' : '');
+    item.className = (i < gridClasses.length) ? gridClasses[i] : 'gi gi-auto';
     item.style.display = 'none';
+
     var overlay = document.createElement('div');
-    overlay.className = 'cp-goverlay';
-    overlay.innerHTML = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+    overlay.className = 'gi-overlay';
+    overlay.innerHTML = '<div class="gi-expand"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>';
+
     var img = document.createElement('img');
-    img.alt = 'Content ' + (i+1);
+    img.alt = 'Content by <%= creator.name %>';
+
     img.onload = function() {
       item.style.display = 'block';
       loaded++;
-      countEl.textContent = '(' + loaded + ' images)';
+      countEl.textContent = loaded + (loaded === 1 ? ' piece' : ' pieces');
       item.addEventListener('click', function(){ openLb(url); });
     };
+
     img.onerror = function(){ item.remove(); };
     img.src = url;
     item.appendChild(img); item.appendChild(overlay);
@@ -375,27 +846,33 @@ function renderGallery() {
   });
 }
 
-// Contact
+// Contact links
 function renderContact() {
+  var container = document.getElementById('contact-links');
   var links = [];
-  if (EMAIL)     links.push({label:'Email',    value:EMAIL,                              href:'mailto:'+EMAIL,  icon:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>'});
-  if (INSTAGRAM) links.push({label:'Instagram',value:'@'+INSTAGRAM.replace('@',''),       href:'https://instagram.com/'+INSTAGRAM.replace('@',''), icon:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>'});
-  if (TIKTOK)    links.push({label:'TikTok',   value:'@'+TIKTOK.replace('@',''),          href:'https://tiktok.com/@'+TIKTOK.replace('@',''), icon:'<svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>'});
-  if (YOUTUBE)   links.push({label:'YouTube',  value:YOUTUBE,                             href:YOUTUBE.startsWith('http')?YOUTUBE:'https://youtube.com/'+YOUTUBE, icon:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"/></svg>'});
-  if (WEBSITE)   links.push({label:'Website',  value:WEBSITE.replace(/https?:\/\//,''),   href:WEBSITE.startsWith('http')?WEBSITE:'https://'+WEBSITE, icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>'});
-  if (PHONE2)    links.push({label:'Phone',    value:PHONE2,                              href:'tel:'+PHONE2, icon:'<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 013 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6z"/></svg>'});
-  if (links.length) {
-    document.getElementById('contact-card').style.display = 'block';
-    document.getElementById('contact-body').innerHTML = links.map(function(l){
-      return '<a class="cp-clink" href="'+l.href+'" target="_blank" rel="noopener"><div class="cp-ci">'+l.icon+'</div><div><div class="cp-ct-type">'+l.label+'</div><div class="cp-ct-val">'+l.value+'</div></div></a>';
-    }).join('');
-  }
+  if (EMAIL)     links.push({label:'Email',     value:EMAIL,                                  href:'mailto:'+EMAIL,  icon:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>'});
+  if (INSTAGRAM) links.push({label:'Instagram', value:'@'+INSTAGRAM.replace('@',''),            href:'https://instagram.com/'+INSTAGRAM.replace('@',''), icon:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>'});
+  if (TIKTOK)    links.push({label:'TikTok',    value:'@'+TIKTOK.replace('@',''),               href:'https://tiktok.com/@'+TIKTOK.replace('@',''), icon:'<svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>'});
+  if (YOUTUBE)   links.push({label:'YouTube',   value:YOUTUBE,                                 href:YOUTUBE.startsWith('http')?YOUTUBE:'https://youtube.com/'+YOUTUBE, icon:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"/></svg>'});
+  if (WEBSITE)   links.push({label:'Website',   value:WEBSITE.replace(/https?:\/\//,''),        href:WEBSITE.startsWith('http')?WEBSITE:'https://'+WEBSITE, icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>'});
+  if (PHONE)     links.push({label:'Phone',     value:PHONE,                                   href:'tel:'+PHONE, icon:'<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 013 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6z"/></svg>'});
+
+  container.innerHTML = links.map(function(l){
+    return '<a class="cl" href="'+l.href+'" target="_blank" rel="noopener"><div class="cl-icon">'+l.icon+'</div><div><div class="cl-type">'+l.label+'</div><div class="cl-value">'+l.value+'</div></div></a>';
+  }).join('');
 }
 
 function openLb(url){ document.getElementById('lb-img').src=url; document.getElementById('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
 function closeLb(e){ if(e.target===document.getElementById('lightbox')){ document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; } }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; } });
-function shareProfile(){ navigator.clipboard.writeText(window.location.href).then(function(){ var el=document.getElementById('share-msg'); el.classList.add('show'); setTimeout(function(){ el.classList.remove('show'); },2500); }); }
+
+function shareProfile() {
+  navigator.clipboard.writeText(window.location.href).then(function() {
+    var el = document.getElementById('share-alert');
+    el.classList.add('show');
+    setTimeout(function(){ el.classList.remove('show'); }, 2500);
+  });
+}
 
 renderGallery();
 renderContact();
